@@ -1,0 +1,42 @@
+[
+  {
+    "id": "bank-hdfc-flipkart-10",
+    "bank": "HDFC Bank",
+    "brand": "Flipkart",
+    "discountPercent": 10,
+    "maxCap": 1500,
+    "minOrder": 3000,
+    "label": "10% Instant Discount on HDFC Credit Cards",
+    "expiresAt": "2027-01-31T23:59:59Z"
+  },
+  {
+    "id": "bank-icici-amazon-10",
+    "bank": "ICICI Bank",
+    "brand": "Amazon",
+    "discountPercent": 10,
+    "maxCap": 1250,
+    "minOrder": 2500,
+    "label": "10% Instant Discount on ICICI Credit Cards",
+    "expiresAt": "2027-01-31T23:59:59Z"
+  },
+  {
+    "id": "bank-sbi-myntra-10",
+    "bank": "SBI Card",
+    "brand": "Myntra",
+    "discountPercent": 10,
+    "maxCap": 1000,
+    "minOrder": 2000,
+    "label": "10% Instant Discount on SBI Credit Cards",
+    "expiresAt": "2027-01-31T23:59:59Z"
+  },
+  {
+    "id": "bank-axis-swiggy-15",
+    "bank": "Axis Bank",
+    "brand": "Swiggy",
+    "discountPercent": 15,
+    "maxCap": 150,
+    "minOrder": 499,
+    "label": "15% Instant Discount on Axis Bank Cards",
+    "expiresAt": "2027-01-31T23:59:59Z"
+  }
+]

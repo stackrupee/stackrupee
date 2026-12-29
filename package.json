@@ -1,0 +1,13 @@
+{
+  "name": "stackrupee-daily-sync",
+  "version": "2.1.0",
+  "type": "module",
+  "description": "Automated daily sync for StackRupee (coupons, bank instant offers, and credit card rules)",
+  "scripts": {
+    "sync": "node fetch_daily_deals.mjs",
+    "dry-run": "node fetch_daily_deals.mjs --dry-run"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}

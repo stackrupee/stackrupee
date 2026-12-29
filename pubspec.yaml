@@ -1,0 +1,26 @@
+name: stackrupee
+description: StackRupee — Saving is Earning. 3-Layer Coupon, Bank Instant & Credit Card Stacker.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cloud_firestore: ^5.5.0
+  firebase_core: ^3.8.0
+  firebase_messaging: ^15.1.5
+  shared_preferences: ^2.3.3
+  url_launcher: ^6.3.1
+  share_plus: ^10.1.2
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "card-sbi-cashback",
+    "cardName": "SBI Cashback",
+    "bank": "SBI Card",
+    "cashbackPercent": 5,
+    "maxCap": 5000,
+    "eligibleBrands": [
+      "Amazon",
+      "Flipkart",
+      "Myntra",
+      "Ajio",
+      "Swiggy",
+      "Zomato",
+      "Nykaa"
+    ],
+    "headline": "5% Cashback on Online Spends (Broad Merchant Coverage)",
+    "referralTrackingUrl": "https://clnk.in/REPLACE_WITH_YOUR_SBI_CARD_LINK"
+  },
+  {
+    "id": "card-hdfc-swiggy",
+    "cardName": "Swiggy HDFC",
+    "bank": "HDFC Bank",
+    "cashbackPercent": 10,
+    "maxCap": 1500,
+    "eligibleBrands": [
+      "Swiggy",
+      "Flipkart",
+      "Amazon",
+      "Myntra",
+      "Nykaa"
+    ],
+    "headline": "10% Cashback on Swiggy + 5% on Major Online Stores",
+    "referralTrackingUrl": "https://clnk.in/REPLACE_WITH_YOUR_HDFC_SWIGGY_LINK"
+  },
+  {
+    "id": "card-axis-flipkart",
+    "cardName": "Flipkart Axis",
+    "bank": "Axis Bank",
+    "cashbackPercent": 5,
+    "maxCap": 4000,
+    "eligibleBrands": [
+      "Flipkart",
+      "Myntra",
+      "Swiggy"
+    ],
+    "headline": "5% Cashback on Flipkart & Partner Brands",
+    "referralTrackingUrl": "https://clnk.in/REPLACE_WITH_YOUR_AXIS_FLIPKART_LINK"
+  },
+  {
+    "id": "card-icici-amazon",
+    "cardName": "Amazon Pay ICICI",
+    "bank": "ICICI Bank",
+    "cashbackPercent": 5,
+    "maxCap": 5000,
+    "eligibleBrands": [
+      "Amazon"
+    ],
+    "headline": "5% Back on Amazon India (Prime) / 3% Non-Prime",
+    "referralTrackingUrl": "https://clnk.in/REPLACE_WITH_YOUR_ICICI_LINK"
+  }
+]
