@@ -3,49 +3,583 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StackRupee — Saving is Earning | Coupons &amp; Credit Card Deals</title>
+  <title>StackRupee — Saving is Earning | Live Coupons &amp; Credit Card Stacker</title>
+  <meta name="description" content="Stack verified daily brand coupons, bank instant sale discounts, and credit card cashback in one tap. Zero card numbers or bank logins required." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.6; }
-    .hero { background: linear-gradient(135deg, #1e1b4b, #4f46e5); color: #fff; padding: 64px 20px; text-align: center; }
-    .hero h1 { font-size: 2.4rem; margin: 0 0 12px; letter-spacing: -0.02em; }
-    .hero p { max-width: 620px; margin: 0 auto 24px; color: #e0e7ff; font-size: 1.05rem; }
-    .badge { display: inline-block; background: rgba(255,255,255,0.16); padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; }
-    .btn { display: inline-block; background: #fbbf24; color: #0f172a; text-decoration: none; font-weight: 800; padding: 12px 26px; border-radius: 12px; }
-    .wrap { max-width: 920px; margin: 40px auto; padding: 0 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px; }
-    .card h3 { margin: 0 0 8px; color: #312e81; }
-    footer { text-align: center; padding: 28px 20px; color: #64748b; font-size: 0.85rem; border-top: 1px solid #e2e8f0; margin-top: 48px; }
-    footer a { color: #4f46e5; text-decoration: none; font-weight: 600; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .deal-card {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .deal-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.12);
+      border-color: #cbd5e1;
+    }
   </style>
 </head>
-<body>
-  <header class="hero">
-    <div class="badge">Saving is Earning · 3-Layer Deal Stacker</div>
-    <h1>StackRupee</h1>
-    <p>Stack verified daily brand coupons, bank instant sale discounts, and credit card cashback in one tap—without sharing card numbers or bank logins.</p>
-    <a class="btn" href="#features">Coming Soon on Google Play</a>
-  </header>
-  <main id="features" class="wrap">
-    <div class="grid">
-      <div class="card">
-        <h3>1. Daily Verified Coupons</h3>
-        <p>Auto-refreshed offers across Flipkart, Amazon, Myntra, Swiggy, MakeMyTrip, and more.</p>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="layers" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-extrabold text-slate-900 tracking-tight text-base sm:text-lg">StackRupee</span>
+          <span class="block text-[11px] font-medium text-indigo-600">Saving is Earning · 3-Layer Stacker</span>
+        </div>
       </div>
-      <div class="card">
-        <h3>2. 3-Layer Stack Math</h3>
-        <p>Combine store coupon + bank instant sale discount + card cashback to see your real final price.</p>
-      </div>
-      <div class="card">
-        <h3>3. Zero-Login Privacy</h3>
-        <p>Your selected card names stay saved locally on your phone. No card numbers, OTPs, or Gmail access ever.</p>
+
+      <div class="flex items-center gap-2">
+        <span id="liveSyncBadge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="liveSyncText">Connecting to live deals...</span>
+        </span>
+        <button id="refreshLiveBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span>Refresh</span>
+        </button>
       </div>
     </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Hero + Personal "Saving is Earning" Counter -->
+    <section class="rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-indigo-900 text-white p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-1.5 max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-indigo-100 text-xs font-semibold">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-300"></i>
+            <span>100% Free · Zero Card Numbers or Bank Logins</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Stack Store Coupons + Bank Instant Sales + Card Cashback</h1>
+          <p class="text-xs sm:text-sm text-indigo-100/90">Enter your cart total and toggle the credit cards you own. StackRupee calculates your lowest effective price from live synced offers.</p>
+        </div>
+
+        <div class="rounded-2xl bg-white/10 border border-white/15 px-5 py-3.5 shrink-0 min-w-[220px]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-200">Your Earnings via Savings</span>
+            <button id="resetEarnedBtn" type="button" class="text-[10px] text-indigo-200 hover:text-white underline">Reset</button>
+          </div>
+          <div id="earnedTotalDisplay" class="text-2xl sm:text-3xl font-black text-amber-300 mt-0.5">₹0</div>
+          <div class="text-[11px] text-indigo-100/80">Saved locally on your device</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Layer Stack Calculator Controls -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <!-- Cart Amount -->
+        <div class="md:col-span-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="cartAmountInput" class="text-xs font-bold text-slate-700">Planned Cart Amount</label>
+            <div class="flex items-center gap-1 bg-indigo-50 border border-indigo-200 rounded-lg px-2.5 py-1">
+              <span class="text-xs font-bold text-indigo-700">₹</span>
+              <input id="cartAmountInput" type="number" min="100" max="100000" step="100" value="4000" class="w-20 bg-transparent text-sm font-extrabold text-indigo-950 outline-none text-right" />
+            </div>
+          </div>
+          <input id="cartAmountSlider" type="range" min="500" max="25000" step="250" value="4000" class="w-full accent-indigo-600 cursor-pointer" />
+        </div>
+
+        <!-- Owned Cards Toggle -->
+        <div class="md:col-span-7 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">My Cards <span class="font-normal text-slate-500">(auto-remembered on this device)</span></span>
+            <span id="cardsSelectedCount" class="text-xs font-bold text-indigo-600">0 selected</span>
+          </div>
+          <div id="ownedCardsContainer" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Search & Brand Strip -->
+      <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div id="brandFilterStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+        <div class="relative sm:w-64 shrink-0">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="searchInput" type="text" placeholder="Search brand or code..." class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm bg-slate-100 border border-transparent rounded-xl focus:bg-white focus:border-indigo-400 outline-none transition" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Deals Grid -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 id="dealsHeading" class="text-sm font-bold text-slate-700">Loading live deals...</h2>
+        <span id="dataSourceTag" class="text-xs text-slate-500"></span>
+      </div>
+      <div id="dealsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
   </main>
-  <footer>
-    <p>StackRupee participates in affiliate marketing programs and may earn commissions on qualifying purchases at no extra cost to you.</p>
-    <p><a href="privacy-policy.html">Privacy Policy</a> · Support: [Insert Support Email]</p>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p class="text-center sm:text-left">StackRupee is 100% free and never asks for credit card numbers or bank logins. We may earn affiliate commissions on partner links at no extra cost to you.</p>
+      <div class="flex items-center gap-3 shrink-0 font-semibold">
+        <a href="https://stackrupee.github.io/stackrupee/privacy-policy.html" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:text-indigo-800">Privacy Policy</a>
+        <span>·</span>
+        <a href="mailto:stackrupee@gmail.com" class="text-indigo-600 hover:text-indigo-800">stackrupee@gmail.com</a>
+      </div>
+    </div>
   </footer>
+
+  <!-- Toast -->
+  <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-xl"></div>
+
+  <script>
+    (function () {
+      const FIREBASE_PROJECT_ID = 'stackrupee-3251a';
+      const FIRESTORE_BASE = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents`;
+      const LS_CARDS = 'sr_web_owned_cards_v1';
+      const LS_EARNED = 'sr_web_earned_total_v1';
+
+      const BRAND_COLORS = {
+        'Flipkart': '#2874F0',
+        'Amazon': '#FF9900',
+        'Myntra': '#FF3F6C',
+        'Swiggy': '#FC8019',
+        'Zomato': '#E23744',
+        'Ajio': '#2C4152',
+        'MakeMyTrip': '#E73C3E',
+        'Nykaa': '#FC2779'
+      };
+
+      const FALLBACK_OFFERS = [
+        { id: 'cl_4821', brand: 'Flipkart', category: 'Shopping', title: 'Flat ₹500 Off on Fashion & Electronics', code: 'FLPSAVE500', discountType: 'flat', discountValue: 500, maxCap: 500, minOrder: 2499, trackingUrl: 'https://www.flipkart.com' },
+        { id: 'cl_7310', brand: 'Amazon', category: 'Shopping', title: 'Flat ₹350 Off on Home & Kitchen Essentials', code: 'AMZHOME350', discountType: 'flat', discountValue: 350, maxCap: 350, minOrder: 1999, trackingUrl: 'https://www.amazon.in' },
+        { id: 'cl_5102', brand: 'Myntra', category: 'Fashion', title: 'Extra 20% Off up to ₹600 on Select Styles', code: 'MYNTRA20', discountType: 'percent', discountValue: 20, maxCap: 600, minOrder: 1999, trackingUrl: 'https://www.myntra.com' },
+        { id: 'cl_6204', brand: 'Swiggy', category: 'Food & Dining', title: '60% Off up to ₹120 on Partner Restaurants', code: 'SWIGGY60', discountType: 'percent', discountValue: 60, maxCap: 120, minOrder: 199, trackingUrl: 'https://www.swiggy.com' }
+      ];
+
+      const FALLBACK_BANKS = [
+        { id: 'bank-hdfc-flipkart-10', bank: 'HDFC Bank', brand: 'Flipkart', discountPercent: 10, maxCap: 1500, minOrder: 3000, label: '10% HDFC Instant Sale' },
+        { id: 'bank-icici-amazon-10', bank: 'ICICI Bank', brand: 'Amazon', discountPercent: 10, maxCap: 1250, minOrder: 2500, label: '10% ICICI Instant Sale' },
+        { id: 'bank-sbi-myntra-10', bank: 'SBI Card', brand: 'Myntra', discountPercent: 10, maxCap: 1000, minOrder: 2000, label: '10% SBI Instant Sale' },
+        { id: 'bank-axis-swiggy-15', bank: 'Axis Bank', brand: 'Swiggy', discountPercent: 15, maxCap: 150, minOrder: 499, label: '15% Axis Instant Off' }
+      ];
+
+      const FALLBACK_CARDS = [
+        { id: 'card-sbi-cashback', cardName: 'SBI Cashback', bank: 'SBI Card', cashbackPercent: 5, maxCap: 5000, eligibleBrands: ['Amazon', 'Flipkart', 'Myntra', 'Swiggy'], referralTrackingUrl: '' },
+        { id: 'card-hdfc-swiggy', cardName: 'Swiggy HDFC', bank: 'HDFC Bank', cashbackPercent: 10, maxCap: 1500, eligibleBrands: ['Swiggy', 'Flipkart', 'Amazon', 'Myntra'], referralTrackingUrl: '' },
+        { id: 'card-axis-flipkart', cardName: 'Flipkart Axis', bank: 'Axis Bank', cashbackPercent: 5, maxCap: 4000, eligibleBrands: ['Flipkart', 'Myntra', 'Swiggy'], referralTrackingUrl: '' },
+        { id: 'card-icici-amazon', cardName: 'Amazon Pay ICICI', bank: 'ICICI Bank', cashbackPercent: 5, maxCap: 5000, eligibleBrands: ['Amazon'], referralTrackingUrl: '' }
+      ];
+
+      function safeReadLS(key, fallback) {
+        try {
+          const v = localStorage.getItem(key);
+          return v ? JSON.parse(v) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function safeWriteLS(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch {
+          // ignore
+        }
+      }
+
+      // Decode Firestore REST API value format into plain JS
+      function decodeFirestoreValue(v) {
+        if (!v || typeof v !== 'object') return null;
+        if ('stringValue' in v) return v.stringValue;
+        if ('integerValue' in v) return Number(v.integerValue);
+        if ('doubleValue' in v) return Number(v.doubleValue);
+        if ('booleanValue' in v) return Boolean(v.booleanValue);
+        if ('arrayValue' in v) return (v.arrayValue.values || []).map(decodeFirestoreValue);
+        if ('mapValue' in v) return decodeFirestoreFields(v.mapValue.fields || {});
+        return null;
+      }
+
+      function decodeFirestoreFields(fields) {
+        const out = {};
+        for (const [k, val] of Object.entries(fields || {})) {
+          out[k] = decodeFirestoreValue(val);
+        }
+        return out;
+      }
+
+      async function fetchCollection(name) {
+        const res = await fetch(`${FIRESTORE_BASE}/${name}?pageSize=100`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        return (json.documents || []).map((doc) => {
+          const id = doc.name.split('/').pop();
+          return { id, ...decodeFirestoreFields(doc.fields) };
+        });
+      }
+
+      async function fetchDoc(path) {
+        const res = await fetch(`${FIRESTORE_BASE}/${path}`);
+        if (!res.ok) return null;
+        const json = await res.json();
+        return decodeFirestoreFields(json.fields || {});
+      }
+
+      const state = {
+        offers: FALLBACK_OFFERS,
+        banks: FALLBACK_BANKS,
+        cards: FALLBACK_CARDS,
+        cartAmount: 4000,
+        ownedCardIds: new Set(safeReadLS(LS_CARDS, ['card-sbi-cashback'])),
+        earnedTotal: Number(safeReadLS(LS_EARNED, 0)) || 0,
+        brandFilter: 'All',
+        search: '',
+        isLive: false,
+        lastSyncedAt: null
+      };
+
+      function fmtINR(n) {
+        return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+      }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function brandColor(brand) {
+        return BRAND_COLORS[brand] || '#4F46E5';
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toastBox');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        fallbackCopy(text);
+        return Promise.resolve();
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch {}
+        ta.remove();
+      }
+
+      function calcCoupon(offer, cart) {
+        const min = Number(offer.minOrder) || 0;
+        if (cart < min) return 0;
+        const val = Number(offer.discountValue) || 0;
+        const cap = Number(offer.maxCap) || val;
+        if (offer.discountType === 'percent') {
+          return Math.min((cart * val) / 100, cap > 0 ? cap : cart);
+        }
+        return Math.min(val, cart);
+      }
+
+      function evalStack(offer, cart, card) {
+        const coupon = calcCoupon(offer, cart);
+        const afterCoupon = Math.max(0, cart - coupon);
+        let bankInstant = 0;
+        if (card) {
+          for (const b of state.banks) {
+            if (b.brand === offer.brand && b.bank === card.bank && afterCoupon >= (Number(b.minOrder) || 0)) {
+              const s = Math.min((afterCoupon * (Number(b.discountPercent) || 0)) / 100, Number(b.maxCap) || afterCoupon);
+              if (s > bankInstant) bankInstant = s;
+            }
+          }
+        }
+        const afterBank = Math.max(0, afterCoupon - bankInstant);
+        let cardCb = 0;
+        if (card && Array.isArray(card.eligibleBrands) && card.eligibleBrands.includes(offer.brand)) {
+          const effRate = (card.id === 'card-hdfc-swiggy' && offer.brand !== 'Swiggy') ? 5 : (Number(card.cashbackPercent) || 0);
+          cardCb = Math.min((afterBank * effRate) / 100, Number(card.maxCap) || afterBank);
+        }
+        return {
+          card,
+          coupon: Math.round(coupon),
+          bankInstant: Math.round(bankInstant),
+          cardCb: Math.round(cardCb),
+          total: Math.round(coupon + bankInstant + cardCb)
+        };
+      }
+
+      function bestFromPool(offer, cart, pool) {
+        let best = evalStack(offer, cart, null);
+        for (const c of pool) {
+          const res = evalStack(offer, cart, c);
+          if (res.total > best.total) best = res;
+        }
+        return best;
+      }
+
+      function renderControls() {
+        document.getElementById('earnedTotalDisplay').textContent = fmtINR(state.earnedTotal);
+        document.getElementById('cardsSelectedCount').textContent = `${state.ownedCardIds.size} selected`;
+
+        document.getElementById('ownedCardsContainer').innerHTML = state.cards.map((c) => {
+          const on = state.ownedCardIds.has(c.id);
+          return `
+            <button type="button" data-card-id="${escapeHtml(c.id)}" class="card-toggle-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+              on
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+            }">
+              ${on ? '✓ ' : '+ '}${escapeHtml(c.cardName)}
+            </button>
+          `;
+        }).join('');
+
+        const brands = ['All', ...Array.from(new Set(state.offers.map((o) => o.brand)))];
+        document.getElementById('brandFilterStrip').innerHTML = brands.map((b) => {
+          const active = state.brandFilter === b;
+          return `
+            <button type="button" data-brand="${escapeHtml(b)}" class="brand-filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+              active
+                ? 'bg-slate-900 text-white border-slate-900'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+            }">${escapeHtml(b)}</button>
+          `;
+        }).join('');
+      }
+
+      function renderDeals() {
+        const q = state.search.trim().toLowerCase();
+        const filtered = state.offers.filter((o) => {
+          if (state.brandFilter !== 'All' && o.brand !== state.brandFilter) return false;
+          if (q && !`${o.brand} ${o.title} ${o.code} ${o.category}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const ownedPool = state.cards.filter((c) => state.ownedCardIds.has(c.id));
+        const unownedPool = state.cards.filter((c) => !state.ownedCardIds.has(c.id));
+
+        document.getElementById('dealsHeading').textContent = `Showing ${filtered.length} stacked ${filtered.length === 1 ? 'deal' : 'deals'} for ${fmtINR(state.cartAmount)} cart`;
+        document.getElementById('dataSourceTag').textContent = state.isLive ? 'Live Firestore Database' : 'Offline Sample Preview';
+
+        if (filtered.length === 0) {
+          document.getElementById('dealsGrid').innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300 text-sm text-slate-500">No matching deals found. Try clearing your search or brand filter.</div>`;
+          return;
+        }
+
+        document.getElementById('dealsGrid').innerHTML = filtered.map((o) => {
+          const bestOwned = bestFromPool(o, state.cartAmount, ownedPool);
+          const bestUnowned = bestFromPool(o, state.cartAmount, unownedPool);
+          const extraGain = bestUnowned.total - bestOwned.total;
+          const effPrice = Math.max(0, state.cartAmount - bestOwned.total);
+
+          return `
+            <article class="deal-card bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-3.5">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-10 h-10 rounded-xl text-white font-extrabold text-xs flex items-center justify-center shrink-0" style="background:${brandColor(o.brand)}">${escapeHtml(o.brand.slice(0, 2).toUpperCase())}</span>
+                    <div class="min-w-0">
+                      <div class="font-extrabold text-slate-900 text-sm truncate">${escapeHtml(o.brand)}</div>
+                      <div class="text-[11px] text-slate-500">${escapeHtml(o.category || 'Shopping')} · Min ${fmtINR(o.minOrder || 0)}</div>
+                    </div>
+                  </div>
+                  <span class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold">
+                    Earn ${fmtINR(bestOwned.total)}
+                  </span>
+                </div>
+
+                <h3 class="font-bold text-slate-900 text-sm leading-snug">${escapeHtml(o.title)}</h3>
+
+                <div class="bg-slate-50 rounded-xl p-3 text-xs space-y-1 border border-slate-100">
+                  <div class="flex justify-between">
+                    <span class="text-slate-600">1. Coupon (<span class="font-mono font-bold text-indigo-800">${escapeHtml(o.code)}</span>)</span>
+                    <span class="font-bold text-slate-900">-${fmtINR(bestOwned.coupon)}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-600">2. Bank Instant (${escapeHtml(bestOwned.card ? bestOwned.card.bank : 'None')})</span>
+                    <span class="font-bold ${bestOwned.bankInstant > 0 ? 'text-emerald-700' : 'text-slate-400'}">-${fmtINR(bestOwned.bankInstant)}</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-600">3. Card Cashback (${escapeHtml(bestOwned.card ? bestOwned.card.cardName : 'None')})</span>
+                    <span class="font-bold ${bestOwned.cardCb > 0 ? 'text-indigo-700' : 'text-slate-400'}">-${fmtINR(bestOwned.cardCb)}</span>
+                  </div>
+                  <div class="pt-1.5 mt-1.5 border-t border-slate-200 flex justify-between items-center">
+                    <span class="font-bold text-slate-800">Effective Price</span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="line-through text-slate-400 text-[11px]">${fmtINR(state.cartAmount)}</span>
+                      <span class="font-extrabold text-indigo-900 text-sm">${fmtINR(effPrice)}</span>
+                    </div>
+                  </div>
+                </div>
+
+                ${bestUnowned.card && extraGain >= 50 ? `
+                  <div class="flex items-center justify-between gap-2 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+                    <div class="text-[11px] text-amber-950 leading-tight">
+                      Earn <strong>${fmtINR(extraGain)} more</strong> with <strong>${escapeHtml(bestUnowned.card.cardName)}</strong>
+                    </div>
+                    <button type="button" data-apply-url="${escapeHtml(bestUnowned.card.referralTrackingUrl || '')}" data-card-name="${escapeHtml(bestUnowned.card.cardName)}" class="apply-card-btn shrink-0 px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-extrabold transition">
+                      Apply →
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+
+              <button type="button" data-copy-code="${escapeHtml(o.code)}" data-open-url="${escapeHtml(o.trackingUrl || '')}" data-brand-name="${escapeHtml(o.brand)}" data-save-amt="${bestOwned.total}" class="copy-open-btn w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-sm">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy ${escapeHtml(o.code)} &amp; Open ${escapeHtml(o.brand)}</span>
+              </button>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderAll() {
+        renderControls();
+        renderDeals();
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      async function loadLiveFirestoreData() {
+        const badge = document.getElementById('liveSyncBadge');
+        const badgeText = document.getElementById('liveSyncText');
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+        badgeText.textContent = 'Syncing live deals...';
+
+        try {
+          const [coupons, banks, cards, meta] = await Promise.all([
+            fetchCollection('coupons'),
+            fetchCollection('bank_instant_offers'),
+            fetchCollection('credit_cards'),
+            fetchDoc('metadata/sync_status')
+          ]);
+
+          if (coupons.length > 0) state.offers = coupons;
+          if (banks.length > 0) state.banks = banks;
+          if (cards.length > 0) state.cards = cards;
+          state.isLive = true;
+          state.lastSyncedAt = meta && meta.lastSyncedAt ? meta.lastSyncedAt : null;
+
+          if (state.lastSyncedAt) {
+            const dt = new Date(state.lastSyncedAt);
+            const label = dt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+            badgeText.textContent = `Live · Synced ${label}`;
+          } else {
+            badgeText.textContent = `Live · ${state.offers.length} active deals`;
+          }
+        } catch (err) {
+          state.isLive = false;
+          badgeText.textContent = 'Preview mode (offline)';
+        }
+        renderAll();
+      }
+
+      // Event Listeners
+      document.getElementById('cartAmountSlider').addEventListener('input', (e) => {
+        state.cartAmount = Number(e.target.value) || 500;
+        document.getElementById('cartAmountInput').value = state.cartAmount;
+        renderDeals();
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      document.getElementById('cartAmountInput').addEventListener('input', (e) => {
+        const v = Math.max(100, Math.min(100000, Number(e.target.value) || 100));
+        state.cartAmount = v;
+        document.getElementById('cartAmountSlider').value = Math.min(25000, v);
+        renderDeals();
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderDeals();
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      document.getElementById('refreshLiveBtn').addEventListener('click', loadLiveFirestoreData);
+
+      document.getElementById('resetEarnedBtn').addEventListener('click', () => {
+        state.earnedTotal = 0;
+        safeWriteLS(LS_EARNED, 0);
+        renderControls();
+        showToast('Savings counter reset to ₹0');
+      });
+
+      document.addEventListener('click', (e) => {
+        const cardBtn = e.target.closest('.card-toggle-btn');
+        if (cardBtn) {
+          const id = cardBtn.dataset.cardId;
+          if (state.ownedCardIds.has(id)) state.ownedCardIds.delete(id);
+          else state.ownedCardIds.add(id);
+          safeWriteLS(LS_CARDS, Array.from(state.ownedCardIds));
+          renderAll();
+          return;
+        }
+
+        const brandBtn = e.target.closest('.brand-filter-btn');
+        if (brandBtn) {
+          state.brandFilter = brandBtn.dataset.brand;
+          renderAll();
+          return;
+        }
+
+        const copyBtn = e.target.closest('.copy-open-btn');
+        if (copyBtn) {
+          const code = copyBtn.dataset.copyCode;
+          const url = copyBtn.dataset.openUrl;
+          const brand = copyBtn.dataset.brandName;
+          const amt = Number(copyBtn.dataset.saveAmt) || 0;
+          copyText(code).then(() => {
+            if (amt > 0) {
+              state.earnedTotal += amt;
+              safeWriteLS(LS_EARNED, state.earnedTotal);
+              document.getElementById('earnedTotalDisplay').textContent = fmtINR(state.earnedTotal);
+            }
+            showToast(`Copied "${code}" — opening ${brand}...`);
+            if (url && url.startsWith('https://')) {
+              window.open(url, '_blank', 'noopener,noreferrer');
+            }
+          });
+          return;
+        }
+
+        const applyBtn = e.target.closest('.apply-card-btn');
+        if (applyBtn) {
+          const url = applyBtn.dataset.applyUrl;
+          const name = applyBtn.dataset.cardName;
+          if (url && url.startsWith('https://') && !url.includes('REPLACE_WITH')) {
+            showToast(`Opening ${name} partner page...`);
+            window.open(url, '_blank', 'noopener,noreferrer');
+          } else {
+            showToast(`Add your Cuelinks referral link for ${name} in credit_card_offers.json`);
+          }
+        }
+      });
+
+      renderAll();
+      loadLiveFirestoreData();
+    })();
+  </script>
 </body>
 </html>
