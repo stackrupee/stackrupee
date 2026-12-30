@@ -652,11 +652,42 @@
         return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
 
-      function getBrandColor(brand) {
+      const BRAND_THEMES = {
+        'flipkart': { bg: '#2874F0', fg: '#FFE500', text: 'FK' },
+        'amazon': { bg: '#232F3E', fg: '#FF9900', text: 'a' },
+        'myntra': { bg: '#FF3F6C', fg: '#FFFFFF', text: 'M' },
+        'ajio': { bg: '#2C4152', fg: '#FFFFFF', text: 'AJ' },
+        'swiggy': { bg: '#FC8019', fg: '#FFFFFF', text: 'S' },
+        'zomato': { bg: '#E23744', fg: '#FFFFFF', text: 'Z' },
+        'croma': { bg: '#00B59B', fg: '#0F172A', text: 'CR' },
+        'nykaa': { bg: '#FC2779', fg: '#FFFFFF', text: 'NY' },
+        'makemytrip': { bg: '#E73C3E', fg: '#FFFFFF', text: 'MMT' },
+        'tata cliq': { bg: '#111827', fg: '#F43F5E', text: 'TC' },
+        'lenskart': { bg: '#000042', fg: '#38BDF8', text: 'LK' },
+        'bookmyshow': { bg: '#F84464', fg: '#FFFFFF', text: 'BMS' },
+        'blinkit': { bg: '#F8CB46', fg: '#0C831F', text: 'BL' },
+        'bigbasket': { bg: '#689F38', fg: '#FFFFFF', text: 'bb' },
+        'decathlon': { bg: '#0082C3', fg: '#FFFFFF', text: 'DC' },
+        'boat': { bg: '#111111', fg: '#EF4444', text: 'bA' },
+        'firstcry': { bg: '#FF6F61', fg: '#FFFFFF', text: 'FC' },
+        'pepperfry': { bg: '#F16521', fg: '#FFFFFF', text: 'PF' },
+        'mamaearth': { bg: '#82C341', fg: '#FFFFFF', text: 'ME' },
+        'plum': { bg: '#5B2C6F', fg: '#FFFFFF', text: 'PL' },
+        'oppo': { bg: '#046A38', fg: '#FFFFFF', text: 'OP' },
+        'realme': { bg: '#FFC915', fg: '#111827', text: 'RM' },
+        'udemy': { bg: '#A435F0', fg: '#FFFFFF', text: 'U' }
+      };
+
+      function getBrandTheme(brand) {
+        const key = String(brand || '').toLowerCase().trim();
+        for (const [k, t] of Object.entries(BRAND_THEMES)) {
+          if (key.includes(k)) return t;
+        }
         const palette = ['#4F46E5', '#2563EB', '#059669', '#EA580C', '#E11D48', '#7C3AED', '#0D9488', '#D97706'];
         let h = 0;
-        for (let i = 0; i < brand.length; i++) h = brand.charCodeAt(i) + ((h << 5) - h);
-        return palette[Math.abs(h) % palette.length];
+        for (let i = 0; i < key.length; i++) h = key.charCodeAt(i) + ((h << 5) - h);
+        const initials = String(brand || 'BR').replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || 'BR';
+        return { bg: palette[Math.abs(h) % palette.length], fg: '#FFFFFF', text: initials };
       }
 
       function getBrandLogoUrl(brand, explicitLogoUrl) {
@@ -668,19 +699,19 @@
             if (key.includes(k)) { domain = d; break; }
           }
         }
-        return domain ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128` : '';
+        return domain ? `https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${encodeURIComponent(domain)}&size=128` : '';
       }
 
       function renderBrandLogoHtml(brand, explicitLogoUrl, sizeClass) {
         const url = getBrandLogoUrl(brand, explicitLogoUrl);
-        const initials = escapeHtml(String(brand || 'BR').replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || 'BR');
-        const bg = getBrandColor(brand);
+        const theme = getBrandTheme(brand);
+        const label = escapeHtml(theme.text);
         if (!url) {
-          return `<span class="${sizeClass} rounded-xl text-white font-extrabold text-xs flex items-center justify-center shrink-0" style="background:${bg}">${initials}</span>`;
+          return `<span class="${sizeClass} rounded-xl font-black text-xs flex items-center justify-center shrink-0 shadow-xs" style="background:${theme.bg};color:${theme.fg}">${label}</span>`;
         }
         return `
           <span class="${sizeClass} rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-xs relative">
-            <img src="${escapeHtml(url)}" alt="${escapeHtml(brand)} logo" class="brand-logo-img w-full h-full object-contain" data-initials="${initials}" data-bg="${bg}" />
+            <img src="${escapeHtml(url)}" alt="${escapeHtml(brand)} logo" referrerpolicy="no-referrer" class="brand-logo-img w-full h-full object-contain" data-initials="${label}" data-bg="${theme.bg}" data-fg="${theme.fg}" />
           </span>
         `;
       }
@@ -690,13 +721,14 @@
           const parent = img.parentElement;
           if (!parent) return;
           parent.style.background = img.dataset.bg || '#4F46E5';
-          parent.className = parent.className.replace('bg-white', '') + ' text-white font-extrabold text-[11px]';
+          parent.style.color = img.dataset.fg || '#FFFFFF';
+          parent.className = parent.className.replace('bg-white', '') + ' font-black text-[11px]';
           parent.innerHTML = img.dataset.initials || 'BR';
         };
         root.querySelectorAll('.brand-logo-img').forEach((img) => {
           img.addEventListener('error', () => swapToBadge(img), { once: true });
           img.addEventListener('load', () => {
-            if (img.naturalWidth > 0 && img.naturalWidth <= 16) swapToBadge(img);
+            if (img.naturalWidth > 0 && img.naturalWidth < 16) swapToBadge(img);
           }, { once: true });
         });
       }
