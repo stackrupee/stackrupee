@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="cuelinks-verification" content="VERIFY-CL-H6ZJMAGZ">
-  <meta name="cuelinks-verification" content="VERIFY-CL-YDUAXLC0" />
   <meta charset="UTF-8" />
+  <meta name="cuelinks-verification" content="VERIFY-CL-H6ZJMAGZ" />
+  <meta name="cuelinks-verification" content="VERIFY-CL-YDUAXLC0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StackRupee — Saving is Earning | Live Coupons &amp; Credit Card Stacker</title>
-  <meta name="description" content="Stack verified daily brand coupons, bank instant sale discounts, and credit card cashback in one tap. Zero card numbers or bank logins required." />
+  <title>StackRupee — Saving is Earning | Live Indian Coupons &amp; Card Stacker</title>
+  <meta name="description" content="Stack verified daily Indian brand coupons, bank instant sale discounts, and credit or debit card cashback in one tap. 100% free, zero card numbers or bank logins required." />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -20,38 +20,101 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .deal-card {
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
     .deal-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.12);
-      border-color: #cbd5e1;
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px -14px rgba(15, 23, 42, 0.16);
+      border-color: #a5b4fc;
+    }
+    .hero-mesh {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.48), transparent 44%),
+        radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.34), transparent 46%),
+        linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #1e293b 100%);
+    }
+    @keyframes savingGlow {
+      0%, 100% {
+        box-shadow: 0 0 10px rgba(251, 191, 36, 0.65), 0 0 24px rgba(16, 185, 129, 0.4);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(251, 191, 36, 0.98), 0 0 38px rgba(16, 185, 129, 0.72);
+        transform: scale(1.035);
+      }
+    }
+    @keyframes textShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    @keyframes flashDot {
+      0%, 100% { opacity: 1; transform: scale(1.15); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+    .saving-flash-pill {
+      background: linear-gradient(90deg, #f59e0b 0%, #fde047 35%, #34d399 70%, #f59e0b 100%);
+      background-size: 200% auto;
+      animation: savingGlow 1.7s ease-in-out infinite, textShimmer 3s linear infinite;
+    }
+    .saving-headline-shimmer {
+      background: linear-gradient(90deg, #fde047 0%, #ffffff 35%, #6ee7b7 65%, #fde047 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShimmer 2.8s linear infinite;
+    }
+    .flash-dot {
+      animation: flashDot 1s ease-in-out infinite;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Sticky Header -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+  <!-- Top Flashing "Saving is Earning" Strip -->
+  <div class="bg-gradient-to-r from-indigo-950 via-violet-900 to-emerald-900 text-white py-1.5 px-3 text-center border-b border-amber-400/30">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-2 text-xs font-extrabold tracking-wide">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-slate-950 saving-flash-pill uppercase text-[11px]">
+        <span class="w-2 h-2 rounded-full bg-slate-950 flash-dot"></span>
+        Saving is Earning
+      </span>
+      <span class="text-amber-200">Every ₹1 saved at checkout is ₹1 earned tax-free!</span>
+      <button id="openApplyModalTopBtn" type="button" class="underline decoration-amber-300 text-emerald-300 hover:text-white font-bold ml-1">
+        No Card? Apply Free →
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/90">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shadow-indigo-200">
           <i data-lucide="layers" class="w-5 h-5"></i>
         </div>
         <div class="leading-tight">
-          <span class="block font-extrabold text-slate-900 tracking-tight text-base sm:text-lg">StackRupee</span>
-          <span class="block text-[11px] font-medium text-indigo-600">Saving is Earning · 3-Layer Stacker</span>
+          <div class="flex items-center gap-1.5">
+            <span class="font-black text-slate-900 tracking-tight text-lg">StackRupee</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider text-slate-950 saving-flash-pill">
+              Saving is Earning
+            </span>
+          </div>
+          <span class="block text-[11px] font-semibold text-indigo-600">India's 3-Layer Deal &amp; Card Stacker</span>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <span id="liveSyncBadge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+        <span id="liveSyncBadge" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span id="liveSyncText">Connecting to live deals...</span>
         </span>
+        <button id="openApplyModalNavBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition">
+          <i data-lucide="credit-card" class="w-3.5 h-3.5"></i>
+          <span>Get a Card</span>
+        </button>
         <button id="refreshLiveBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span>Refresh</span>
+          <span class="hidden sm:inline">Refresh</span>
         </button>
       </div>
     </div>
@@ -59,81 +122,213 @@
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- Hero + Personal "Saving is Earning" Counter -->
-    <section class="rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-indigo-900 text-white p-5 sm:p-6 shadow-sm">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
-        <div class="space-y-1.5 max-w-2xl">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-indigo-100 text-xs font-semibold">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-300"></i>
-            <span>100% Free · Zero Card Numbers or Bank Logins</span>
+    <!-- Premium Hero Section + Flashing "Saving is Earning" Highlight -->
+    <section class="hero-mesh rounded-3xl text-white p-5 sm:p-7 shadow-lg relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+        <div class="space-y-3.5 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-slate-950 text-xs sm:text-sm font-black uppercase tracking-wider saving-flash-pill">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Saving is Earning</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-emerald-200 text-xs font-semibold">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              <span>100% Free · Zero Card Numbers or Login</span>
+            </span>
           </div>
-          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Stack Store Coupons + Bank Instant Sales + Card Cashback</h1>
-          <p class="text-xs sm:text-sm text-indigo-100/90">Enter your cart total and toggle the credit cards you own. StackRupee calculates your lowest effective price from live synced offers.</p>
-        </div>
 
-        <div class="rounded-2xl bg-white/10 border border-white/15 px-5 py-3.5 shrink-0 min-w-[220px]">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-200">Your Earnings via Savings</span>
-            <button id="resetEarnedBtn" type="button" class="text-[10px] text-indigo-200 hover:text-white underline">Reset</button>
-          </div>
-          <div id="earnedTotalDisplay" class="text-2xl sm:text-3xl font-black text-amber-300 mt-0.5">₹0</div>
-          <div class="text-[11px] text-indigo-100/80">Saved locally on your device</div>
-        </div>
-      </div>
-    </section>
+          <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+            <span class="saving-headline-shimmer">Saving is Earning:</span> Stack 3 Discounts on Every Checkout.
+          </h1>
 
-    <!-- 3-Layer Stack Calculator Controls -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-        <!-- Cart Amount -->
-        <div class="md:col-span-5 space-y-2">
-          <div class="flex items-center justify-between">
-            <label for="cartAmountInput" class="text-xs font-bold text-slate-700">Planned Cart Amount</label>
-            <div class="flex items-center gap-1 bg-indigo-50 border border-indigo-200 rounded-lg px-2.5 py-1">
-              <span class="text-xs font-bold text-indigo-700">₹</span>
-              <input id="cartAmountInput" type="number" min="100" max="100000" step="100" value="4000" class="w-20 bg-transparent text-sm font-extrabold text-indigo-950 outline-none text-right" />
+          <p class="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">
+            Enter your planned cart amount and pick your Indian <strong>Credit or Debit Cards</strong>. StackRupee combines <strong>Store Coupons + Bank Instant Sale Offers + Card Cashback</strong> automatically.
+          </p>
+
+          <!-- Compact 3-Layer Trust Strip -->
+          <div class="grid grid-cols-3 gap-2 pt-1 max-w-lg">
+            <div class="rounded-xl bg-white/10 border border-white/10 px-3 py-2">
+              <div class="text-[10px] font-bold text-indigo-200">LAYER 1</div>
+              <div class="text-xs font-bold text-white">Store Coupon</div>
+            </div>
+            <div class="rounded-xl bg-white/10 border border-white/10 px-3 py-2">
+              <div class="text-[10px] font-bold text-emerald-200">LAYER 2</div>
+              <div class="text-xs font-bold text-white">Bank Instant Off</div>
+            </div>
+            <div class="rounded-xl bg-white/10 border border-white/10 px-3 py-2">
+              <div class="text-[10px] font-bold text-amber-200">LAYER 3</div>
+              <div class="text-xs font-bold text-white">Card Cashback</div>
             </div>
           </div>
-          <input id="cartAmountSlider" type="range" min="500" max="25000" step="250" value="4000" class="w-full accent-indigo-600 cursor-pointer" />
         </div>
 
-        <!-- Owned Cards Toggle -->
-        <div class="md:col-span-7 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-700">My Cards <span class="font-normal text-slate-500">(auto-remembered on this device)</span></span>
-            <span id="cardsSelectedCount" class="text-xs font-bold text-indigo-600">0 selected</span>
+        <!-- "Your Earnings via Smart Savings" Card -->
+        <div class="rounded-2xl bg-white/10 backdrop-blur border border-amber-300/35 p-5 shrink-0 min-w-[245px] space-y-1.5 shadow-lg">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200">Your Earnings via Savings</span>
+            <button id="resetEarnedBtn" type="button" class="text-[11px] text-indigo-200 hover:text-white underline">Reset</button>
           </div>
-          <div id="ownedCardsContainer" class="flex flex-wrap gap-2"></div>
-        </div>
-      </div>
-
-      <!-- Search & Brand Strip -->
-      <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div id="brandFilterStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
-        <div class="relative sm:w-64 shrink-0">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="searchInput" type="text" placeholder="Search brand or code..." class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm bg-slate-100 border border-transparent rounded-xl focus:bg-white focus:border-indigo-400 outline-none transition" />
+          <div id="earnedTotalDisplay" class="text-3xl sm:text-4xl font-black text-amber-300 tracking-tight">₹0</div>
+          <div class="text-[11px] text-indigo-100/85 flex items-center gap-1.5 pt-1">
+            <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-300"></i>
+            <span>Saved locally on your device</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Live Deals Grid -->
+    <!-- Smart Calculator Panel (Manual Entry + Presets + Slider + All Indian Credit & Debit Cards) -->
+    <section class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Planned Cart Amount: Manual Input + Presets + Slider -->
+        <div class="lg:col-span-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <label for="cartAmountInput" class="text-xs sm:text-sm font-extrabold text-slate-800">Planned Cart Amount</label>
+            <span class="text-[11px] text-slate-500">Type exact ₹ or slide</span>
+          </div>
+
+          <div class="flex items-center gap-2 bg-indigo-50/70 border-2 border-indigo-200 focus-within:border-indigo-500 rounded-2xl px-3.5 py-2 transition">
+            <span class="text-lg font-black text-indigo-700">₹</span>
+            <input
+              id="cartAmountInput"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              max="500000"
+              value="4000"
+              placeholder="Enter cart amount (e.g. 4000)"
+              class="w-full bg-transparent text-lg font-black text-slate-900 outline-none"
+            />
+            <span class="text-[11px] font-bold text-indigo-600 shrink-0">INR</span>
+          </div>
+
+          <!-- 1-Tap Quick Amount Presets -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-preset-amt="1000" class="preset-amt-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-indigo-100 hover:text-indigo-800 text-slate-700 transition">₹1,000</button>
+            <button type="button" data-preset-amt="2500" class="preset-amt-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-indigo-100 hover:text-indigo-800 text-slate-700 transition">₹2,500</button>
+            <button type="button" data-preset-amt="5000" class="preset-amt-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-indigo-100 hover:text-indigo-800 text-slate-700 transition">₹5,000</button>
+            <button type="button" data-preset-amt="10000" class="preset-amt-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-indigo-100 hover:text-indigo-800 text-slate-700 transition">₹10,000</button>
+            <button type="button" data-preset-amt="25000" class="preset-amt-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-indigo-100 hover:text-indigo-800 text-slate-700 transition">₹25,000</button>
+          </div>
+
+          <input id="cartAmountSlider" type="range" min="500" max="50000" step="250" value="4000" class="w-full accent-indigo-600 cursor-pointer" />
+        </div>
+
+        <!-- All Indian Bank Credit & Debit Cards Selector -->
+        <div class="lg:col-span-8 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs sm:text-sm font-extrabold text-slate-800">My Indian Bank Cards</span>
+              <span class="text-[11px] text-slate-500 ml-1">(Credit &amp; Debit · saved on device)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="cardsSelectedCount" class="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">0 selected</span>
+              <button id="clearCardsBtn" type="button" class="text-[11px] font-semibold text-slate-500 hover:text-rose-600 underline">No Card</button>
+            </div>
+          </div>
+
+          <!-- Card Type Tabs + Bank Filter -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div id="cardTypeTabs" class="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl w-fit">
+              <button type="button" data-card-tab="popular" class="card-tab-btn px-3 py-1 rounded-lg text-xs font-bold transition">Popular</button>
+              <button type="button" data-card-tab="credit" class="card-tab-btn px-3 py-1 rounded-lg text-xs font-bold transition">Credit Cards</button>
+              <button type="button" data-card-tab="debit" class="card-tab-btn px-3 py-1 rounded-lg text-xs font-bold transition">Debit Cards</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="bankFilterSelect" aria-label="Filter by Indian Bank" class="text-xs font-semibold bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-slate-700 outline-none focus:border-indigo-400">
+                <option value="All">All Indian Banks</option>
+              </select>
+              <input id="cardSearchInput" type="text" placeholder="Find card/bank..." class="w-36 sm:w-44 text-xs bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 outline-none focus:bg-white focus:border-indigo-400" />
+            </div>
+          </div>
+
+          <!-- Card Chips Container -->
+          <div id="ownedCardsContainer" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1"></div>
+
+          <!-- "Don't have a card? Don't worry — Apply for Card" Banner -->
+          <div id="noCardBanner" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-2xl bg-gradient-to-r from-amber-50 via-yellow-50 to-emerald-50 border border-amber-200 px-3.5 py-2.5">
+            <div class="flex items-start sm:items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+                <i data-lucide="gift" class="w-4 h-4"></i>
+              </div>
+              <div class="text-xs text-slate-800 leading-snug">
+                <strong class="text-amber-950">Don't have a credit card? Don't worry!</strong>
+                <span class="block sm:inline text-slate-600">You still save with Store Coupons, or apply for a <strong>Lifetime Free / High-Cashback</strong> Indian card to unlock all 3 layers.</span>
+              </div>
+            </div>
+            <button id="openApplyModalBannerBtn" type="button" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-xs font-extrabold transition shadow-xs">
+              Apply for Card →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category + Search + Brand Logos Strip -->
+      <div class="pt-4 border-t border-slate-100 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div id="categoryStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          <div class="relative sm:w-72 shrink-0">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="searchInput" type="text" placeholder="Search brand, code, or offer..." class="w-full pl-10 pr-3 py-2 text-xs sm:text-sm bg-slate-100 border border-transparent rounded-xl focus:bg-white focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition" />
+          </div>
+        </div>
+        <!-- Brand Logo Filter Strip -->
+        <div id="brandFilterStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+    </section>
+
+    <!-- Live Stacked Deals Grid -->
     <section class="space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 id="dealsHeading" class="text-sm font-bold text-slate-700">Loading live deals...</h2>
-        <span id="dataSourceTag" class="text-xs text-slate-500"></span>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="dealsHeading" class="text-sm sm:text-base font-extrabold text-slate-800">Loading live deals...</h2>
+        <span id="dataSourceTag" class="text-xs font-medium text-slate-500"></span>
       </div>
       <div id="dealsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
+    <!-- Dedicated "No Card? Apply for Top Indian Cards" Section -->
+    <section id="applyCardsSection" class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold uppercase">Don't Have a Card? No Problem</span>
+          <h2 class="text-lg sm:text-xl font-black text-slate-900 mt-1">Top Indian Credit Cards to Maximize Your Savings</h2>
+          <p class="text-xs text-slate-500">Apply directly via official bank partner links. Lifetime Free options available for beginners.</p>
+        </div>
+        <button id="openApplyModalSectionBtn" type="button" class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold transition">
+          Compare All Cards →
+        </button>
+      </div>
+      <div id="featuredApplyCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+    </section>
+
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-200 bg-white mt-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-      <p class="text-center sm:text-left">StackRupee is 100% free and never asks for credit card numbers or bank logins. We may earn affiliate commissions on partner links at no extra cost to you.</p>
+  <!-- Apply for Credit Card Modal -->
+  <div id="applyCardModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+      <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between gap-3 bg-gradient-to-r from-indigo-950 to-slate-900 text-white">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase text-slate-950 saving-flash-pill">Saving is Earning</span>
+          <h3 class="text-base sm:text-lg font-black mt-1">Don't Have a Card? Apply for Top Indian Cards</h3>
+          <p class="text-xs text-indigo-200">Start with a Lifetime Free card or a high-cashback shopping card.</p>
+        </div>
+        <button id="closeApplyModalBtn" type="button" aria-label="Close modal" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-3">
+        <div id="modalApplyCardsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p class="text-center sm:text-left">StackRupee is 100% free and never asks for credit/debit card numbers, CVVs, or bank logins. We may earn affiliate commissions on partner store &amp; card links at no extra cost to you.</p>
       <div class="flex items-center gap-3 shrink-0 font-semibold">
-        <a href="https://stackrupee.github.io/stackrupee/privacy-policy.html" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:text-indigo-800">Privacy Policy</a>
+        <a href="https://stackrupee.com/privacy-policy.html" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:text-indigo-800">Privacy Policy</a>
         <span>·</span>
         <a href="mailto:stackrupee@gmail.com" class="text-indigo-600 hover:text-indigo-800">stackrupee@gmail.com</a>
       </div>
@@ -147,18 +342,49 @@
     (function () {
       const FIREBASE_PROJECT_ID = 'stackrupee-3251a';
       const FIRESTORE_BASE = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents`;
-      const LS_CARDS = 'sr_web_owned_cards_v1';
+      const LS_CARDS = 'sr_web_owned_cards_v2';
       const LS_EARNED = 'sr_web_earned_total_v1';
 
-      const BRAND_COLORS = {
-        'Flipkart': '#2874F0',
-        'Amazon': '#FF9900',
-        'Myntra': '#FF3F6C',
-        'Swiggy': '#FC8019',
-        'Zomato': '#E23744',
-        'Ajio': '#2C4152',
-        'MakeMyTrip': '#E73C3E',
-        'Nykaa': '#FC2779'
+      const PRIORITY_BRANDS = [
+        'Flipkart', 'Amazon', 'Myntra', 'Ajio', 'Swiggy', 'Zomato', 'Croma',
+        'MakeMyTrip', 'Nykaa', 'Tata Cliq', 'Lenskart', 'BookMyShow', 'Blinkit',
+        'Domino\'s', 'Decathlon', 'BigBasket', 'boAt', 'FirstCry', 'Mamaearth',
+        'Cleartrip', 'Goibibo', 'PharmEasy', '1mg', 'Nike', 'Puma', 'Adidas'
+      ];
+
+      const BRAND_DOMAINS = {
+        'flipkart': 'flipkart.com',
+        'amazon': 'amazon.in',
+        'myntra': 'myntra.com',
+        'ajio': 'ajio.com',
+        'swiggy': 'swiggy.com',
+        'zomato': 'zomato.com',
+        'croma': 'croma.com',
+        'makemytrip': 'makemytrip.com',
+        'nykaa': 'nykaa.com',
+        'tata cliq': 'tatacliq.com',
+        'lenskart': 'lenskart.com',
+        'bookmyshow': 'in.bookmyshow.com',
+        'blinkit': 'blinkit.com',
+        'domino\'s': 'dominos.co.in',
+        'dominos': 'dominos.co.in',
+        'decathlon': 'decathlon.in',
+        'bigbasket': 'bigbasket.com',
+        'boat': 'boat-lifestyle.com',
+        'firstcry': 'firstcry.com',
+        'mamaearth': 'mamaearth.in',
+        'cleartrip': 'cleartrip.com',
+        'goibibo': 'goibibo.com',
+        'pharmeasy': 'pharmeasy.in',
+        '1mg': '1mg.com',
+        'nike': 'nike.com',
+        'puma': 'in.puma.com',
+        'adidas': 'adidas.co.in',
+        'palmonas': 'palmonas.com',
+        'reisemoto': 'reisemoto.com',
+        'big muscles': 'bigmusclesnutrition.com',
+        'uber': 'uber.com',
+        'zara': 'zara.com'
       };
 
       const FALLBACK_OFFERS = [
@@ -171,35 +397,69 @@
       const FALLBACK_BANKS = [
         { id: 'bank-hdfc-flipkart-10', bank: 'HDFC Bank', brand: 'Flipkart', discountPercent: 10, maxCap: 1500, minOrder: 3000, label: '10% HDFC Instant Sale' },
         { id: 'bank-icici-amazon-10', bank: 'ICICI Bank', brand: 'Amazon', discountPercent: 10, maxCap: 1250, minOrder: 2500, label: '10% ICICI Instant Sale' },
-        { id: 'bank-sbi-myntra-10', bank: 'SBI Card', brand: 'Myntra', discountPercent: 10, maxCap: 1000, minOrder: 2000, label: '10% SBI Instant Sale' },
-        { id: 'bank-axis-swiggy-15', bank: 'Axis Bank', brand: 'Swiggy', discountPercent: 15, maxCap: 150, minOrder: 499, label: '15% Axis Instant Off' }
+        { id: 'bank-sbi-myntra-10', bank: 'SBI', brand: 'Myntra', discountPercent: 10, maxCap: 1000, minOrder: 2000, label: '10% SBI Instant Sale' },
+        { id: 'bank-axis-swiggy-15', bank: 'Axis Bank', brand: 'Swiggy', discountPercent: 15, maxCap: 150, minOrder: 499, label: '15% Axis Instant Off' },
+        { id: 'bank-kotak-ajio-10', bank: 'Kotak Mahindra', brand: 'Ajio', discountPercent: 10, maxCap: 1000, minOrder: 2500, label: '10% Kotak Instant Sale' },
+        { id: 'bank-bob-croma-10', bank: 'Bank of Baroda', brand: 'Croma', discountPercent: 10, maxCap: 2000, minOrder: 5000, label: '10% BoB Instant Sale' }
       ];
 
-      const FALLBACK_CARDS = [
-        { id: 'card-sbi-cashback', cardName: 'SBI Cashback', bank: 'SBI Card', cashbackPercent: 5, maxCap: 5000, eligibleBrands: ['Amazon', 'Flipkart', 'Myntra', 'Swiggy'], referralTrackingUrl: '' },
-        { id: 'card-hdfc-swiggy', cardName: 'Swiggy HDFC', bank: 'HDFC Bank', cashbackPercent: 10, maxCap: 1500, eligibleBrands: ['Swiggy', 'Flipkart', 'Amazon', 'Myntra'], referralTrackingUrl: '' },
-        { id: 'card-axis-flipkart', cardName: 'Flipkart Axis', bank: 'Axis Bank', cashbackPercent: 5, maxCap: 4000, eligibleBrands: ['Flipkart', 'Myntra', 'Swiggy'], referralTrackingUrl: '' },
-        { id: 'card-icici-amazon', cardName: 'Amazon Pay ICICI', bank: 'ICICI Bank', cashbackPercent: 5, maxCap: 5000, eligibleBrands: ['Amazon'], referralTrackingUrl: '' }
+      // Comprehensive Indian Credit & Debit Card Catalog (merged with Firestore credit_cards)
+      const ALL_INDIAN_CARDS = [
+        // Popular Credit Cards
+        { id: 'card-sbi-cashback', cardName: 'SBI Cashback', bank: 'SBI', cardType: 'credit', popular: true, feeTag: '₹999/yr', perk: '5% cashback on almost all online shopping', cashbackPercent: 5, maxCap: 5000, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'card-hdfc-swiggy', cardName: 'Swiggy HDFC', bank: 'HDFC Bank', cardType: 'credit', popular: true, feeTag: '₹500/yr (LTF promos)', perk: '10% on Swiggy · 5% on top online stores', cashbackPercent: 10, maxCap: 1500, eligibleBrands: ['Swiggy', 'Flipkart', 'Amazon', 'Myntra', 'Ajio', 'Nykaa', 'Croma'], referralTrackingUrl: '' },
+        { id: 'card-axis-flipkart', cardName: 'Flipkart Axis', bank: 'Axis Bank', cardType: 'credit', popular: true, feeTag: '₹500/yr', perk: '5% unlimited cashback on Flipkart & Cleartrip', cashbackPercent: 5, maxCap: 4000, eligibleBrands: ['Flipkart', 'Cleartrip', 'Myntra', 'Swiggy'], referralTrackingUrl: '' },
+        { id: 'card-icici-amazon', cardName: 'Amazon Pay ICICI', bank: 'ICICI Bank', cardType: 'credit', popular: true, feeTag: 'Lifetime Free', perk: '5% for Prime / 3% non-Prime on Amazon.in', cashbackPercent: 5, maxCap: 5000, eligibleBrands: ['Amazon'], referralTrackingUrl: '' },
+        { id: 'card-hdfc-millennia', cardName: 'HDFC Millennia', bank: 'HDFC Bank', cardType: 'credit', popular: true, feeTag: '₹1,000/yr', perk: '5% cashback on Amazon, Flipkart, Myntra, Swiggy, Zomato', cashbackPercent: 5, maxCap: 1000, eligibleBrands: ['Amazon', 'Flipkart', 'Myntra', 'Swiggy', 'Zomato', 'BookMyShow', 'Tata Cliq'], referralTrackingUrl: '' },
+        { id: 'card-au-lit', cardName: 'AU Bank LIT', bank: 'AU Small Finance', cardType: 'credit', popular: true, feeTag: 'Lifetime Free', perk: 'Customizable cashback & 10% AU bank sale offers', cashbackPercent: 2, maxCap: 1000, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'card-idfc-millennia', cardName: 'IDFC FIRST Millennia', bank: 'IDFC FIRST', cardType: 'credit', popular: true, feeTag: 'Lifetime Free', perk: 'Lifetime free · 3x–10x rewards + instant bank sales', cashbackPercent: 2, maxCap: 1000, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'card-hsbc-live', cardName: 'HSBC Live+', bank: 'HSBC', cardType: 'credit', popular: true, feeTag: '₹999/yr', perk: '10% on dining, food delivery & grocery (Swiggy/Zomato)', cashbackPercent: 10, maxCap: 1000, eligibleBrands: ['Swiggy', 'Zomato', 'Blinkit', 'BigBasket', 'Domino\'s'], referralTrackingUrl: '' },
+
+        // More Indian Credit Cards
+        { id: 'card-sbi-simplyclick', cardName: 'SBI SimplyCLICK', bank: 'SBI', cardType: 'credit', popular: false, feeTag: '₹499/yr', perk: '10x rewards on Apollo, BookMyShow, Cleartrip, Domino\'s, Myntra', cashbackPercent: 2.5, maxCap: 1500, eligibleBrands: ['Myntra', 'BookMyShow', 'Cleartrip', 'Domino\'s', 'Swiggy'], referralTrackingUrl: '' },
+        { id: 'card-sbi-simplysave', cardName: 'SBI SimplySAVE', bank: 'SBI', cardType: 'credit', popular: false, feeTag: '₹499/yr', perk: '10x rewards on dining, groceries & movies + SBI sales', cashbackPercent: 2, maxCap: 1000, eligibleBrands: ['Swiggy', 'Zomato', 'BigBasket', 'BookMyShow'], referralTrackingUrl: '' },
+        { id: 'card-hdfc-regalia', cardName: 'HDFC Regalia Gold', bank: 'HDFC Bank', cardType: 'credit', popular: false, feeTag: '₹2,500/yr', perk: '5x rewards on Myntra, Nykaa, Marks & Spencer + lounge', cashbackPercent: 3.3, maxCap: 2500, eligibleBrands: ['Myntra', 'Nykaa', 'MakeMyTrip', 'ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'card-hdfc-tataneu', cardName: 'Tata Neu Infinity HDFC', bank: 'HDFC Bank', cardType: 'credit', popular: false, feeTag: '₹1,499/yr', perk: '5% NeuCoins on Croma, BigBasket, Tata Cliq, 1mg', cashbackPercent: 5, maxCap: 3000, eligibleBrands: ['Croma', 'BigBasket', 'Tata Cliq', '1mg'], referralTrackingUrl: '' },
+        { id: 'card-axis-ace', cardName: 'Axis Bank ACE', bank: 'Axis Bank', cardType: 'credit', popular: false, feeTag: '₹499/yr', perk: '4% on Swiggy, Zomato, Ola · 1.5% on all online spends', cashbackPercent: 4, maxCap: 500, eligibleBrands: ['Swiggy', 'Zomato', 'ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'card-axis-airtel', cardName: 'Airtel Axis Bank', bank: 'Axis Bank', cardType: 'credit', popular: false, feeTag: '₹500/yr', perk: '10% on Swiggy, Zomato, BigBasket · 25% Airtel bills', cashbackPercent: 10, maxCap: 500, eligibleBrands: ['Swiggy', 'Zomato', 'BigBasket'], referralTrackingUrl: '' },
+        { id: 'card-icici-coral', cardName: 'ICICI Coral RuPay', bank: 'ICICI Bank', cardType: 'credit', popular: false, feeTag: '₹500/yr (LTF promos)', perk: 'UPI credit + 10% ICICI instant festival sale discounts', cashbackPercent: 1, maxCap: 1000, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'card-icici-sapphiro', cardName: 'ICICI Sapphiro', bank: 'ICICI Bank', cardType: 'credit', popular: false, feeTag: '₹3,500/yr', perk: 'BookMyShow BOGO + 10% ICICI instant sale offers', cashbackPercent: 1.5, maxCap: 2000, eligibleBrands: ['BookMyShow', 'ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'card-kotak-league', cardName: 'Kotak League Platinum', bank: 'Kotak Mahindra', cardType: 'credit', popular: false, feeTag: '₹500/yr (LTF promos)', perk: 'Up to 8x reward points + 10% Kotak bank sale discounts', cashbackPercent: 1.5, maxCap: 1000, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'card-indusind-legend', cardName: 'IndusInd Legend', bank: 'IndusInd Bank', cardType: 'credit', popular: false, feeTag: 'Lifetime Free', perk: 'Lifetime Free · 2x weekend rewards + BookMyShow BOGO', cashbackPercent: 1.5, maxCap: 1000, eligibleBrands: ['BookMyShow', 'ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'card-yes-kiwi', cardName: 'Yes Bank Kiwi RuPay', bank: 'Yes Bank', cardType: 'credit', popular: false, feeTag: 'Lifetime Free', perk: '2%–5% cashback on UPI scans + Yes Bank sale deals', cashbackPercent: 2, maxCap: 1000, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'card-rbl-shoprite', cardName: 'RBL Bank ShopRite', bank: 'RBL Bank', cardType: 'credit', popular: false, feeTag: '₹500/yr', perk: '5% value back on groceries + 10% BookMyShow', cashbackPercent: 2, maxCap: 1000, eligibleBrands: ['BigBasket', 'Blinkit', 'BookMyShow'], referralTrackingUrl: '' },
+        { id: 'card-bob-eterna', cardName: 'Bank of Baroda Eterna', bank: 'Bank of Baroda', cardType: 'credit', popular: false, feeTag: '₹2,499/yr', perk: '3.75% on online shopping, dining & travel + BoB sales', cashbackPercent: 3.75, maxCap: 2500, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'card-pnb-select', cardName: 'PNB RuPay Select', bank: 'PNB', cardType: 'credit', popular: false, feeTag: '₹500/yr', perk: 'RuPay UPI credit + PNB festival instant discounts', cashbackPercent: 1.5, maxCap: 1000, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'card-canara-plat', cardName: 'Canara Bank Platinum', bank: 'Canara Bank', cardType: 'credit', popular: false, feeTag: 'Lifetime Free', perk: 'Zero annual fee + Canara Bank merchant offers', cashbackPercent: 1, maxCap: 750, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'card-federal-scapia', cardName: 'Federal Bank Scapia', bank: 'Federal Bank', cardType: 'credit', popular: false, feeTag: 'Lifetime Free', perk: 'Zero forex markup · 2%–4% rewards on travel & spends', cashbackPercent: 2, maxCap: 2000, eligibleBrands: ['MakeMyTrip', 'Cleartrip', 'Goibibo', 'ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'card-sc-smart', cardName: 'Standard Chartered Smart', bank: 'Standard Chartered', cardType: 'credit', popular: false, feeTag: '₹499/yr', perk: '2% flat cashback on all online transactions', cashbackPercent: 2, maxCap: 1000, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'card-amex-smartearn', cardName: 'Amex SmartEarn', bank: 'American Express', cardType: 'credit', popular: false, feeTag: '₹495/yr', perk: '10x points on Flipkart, Zomato, Ajio, Nykaa, BookMyShow', cashbackPercent: 3, maxCap: 1000, eligibleBrands: ['Flipkart', 'Zomato', 'Ajio', 'Nykaa', 'BookMyShow', 'Amazon'], referralTrackingUrl: '' },
+        { id: 'card-onecard', cardName: 'OneCard Metal', bank: 'OneCard', cardType: 'credit', popular: false, feeTag: 'Lifetime Free', perk: 'Lifetime Free metal card · 5x points on top 2 categories', cashbackPercent: 1.5, maxCap: 1000, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+
+        // All Major Indian Bank Debit Cards
+        { id: 'debit-hdfc-millennia', cardName: 'HDFC Millennia Debit', bank: 'HDFC Bank', cardType: 'debit', popular: true, feeTag: 'Debit Card', perk: '2.5% cashback on online spends + HDFC instant sale offers', cashbackPercent: 2.5, maxCap: 400, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'debit-hdfc-platinum', cardName: 'HDFC EasyShop Platinum Debit', bank: 'HDFC Bank', cardType: 'debit', popular: false, feeTag: 'Debit Card', perk: '1% cashback on shopping + HDFC bank discounts', cashbackPercent: 1, maxCap: 750, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'debit-sbi-global', cardName: 'SBI Global / Platinum Debit', bank: 'SBI', cardType: 'debit', popular: true, feeTag: 'Debit Card', perk: 'SBI Rewardz points + eligible for SBI debit card sales', cashbackPercent: 0.5, maxCap: 500, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'debit-icici-coral', cardName: 'ICICI Coral / Sapphiro Debit', bank: 'ICICI Bank', cardType: 'debit', popular: true, feeTag: 'Debit Card', perk: 'ICICI Payback points + ICICI debit card instant offers', cashbackPercent: 1, maxCap: 500, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'debit-axis-priority', cardName: 'Axis Priority / Liberty Debit', bank: 'Axis Bank', cardType: 'debit', popular: false, feeTag: 'Debit Card', perk: 'EDGE Rewards + Axis debit card instant sale deals', cashbackPercent: 1, maxCap: 500, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'debit-kotak-811', cardName: 'Kotak 811 / Platinum Debit', bank: 'Kotak Mahindra', cardType: 'debit', popular: false, feeTag: 'Debit Card', perk: 'Up to 5% on Kotak 811 Super + Kotak debit discounts', cashbackPercent: 1, maxCap: 500, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'debit-pnb-rupay', cardName: 'PNB RuPay Select Debit', bank: 'PNB', cardType: 'debit', popular: false, feeTag: 'Debit Card', perk: 'RuPay Friday/festive offers + PNB debit promos', cashbackPercent: 0.5, maxCap: 400, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'debit-bob-rupay', cardName: 'Bank of Baroda Debit', bank: 'Bank of Baroda', cardType: 'debit', popular: false, feeTag: 'Debit Card', perk: 'BoB World debit offers & RuPay merchant discounts', cashbackPercent: 0.5, maxCap: 400, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'debit-canara-plat', cardName: 'Canara Bank Platinum Debit', bank: 'Canara Bank', cardType: 'debit', popular: false, feeTag: 'Debit Card', perk: 'RuPay / Visa merchant deals + Canara festive promos', cashbackPercent: 0.5, maxCap: 400, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'debit-indusind-sig', cardName: 'IndusInd Signature Debit', bank: 'IndusInd Bank', cardType: 'debit', popular: false, feeTag: 'Debit Card', perk: '1% rewards + IndusInd debit instant discounts', cashbackPercent: 1, maxCap: 500, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'debit-idfc-classic', cardName: 'IDFC FIRST Classic Debit', bank: 'IDFC FIRST', cardType: 'debit', popular: false, feeTag: 'Debit Card', perk: 'Zero fee debit + IDFC merchant offers', cashbackPercent: 0.5, maxCap: 400, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'debit-yes-prospero', cardName: 'Yes Bank Prospero Debit', bank: 'Yes Bank', cardType: 'debit', popular: false, feeTag: 'Debit Card', perk: 'Yes Rewardz + Yes Bank debit offers', cashbackPercent: 0.5, maxCap: 400, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'debit-federal-celesta', cardName: 'Federal Bank Celesta Debit', bank: 'Federal Bank', cardType: 'debit', popular: false, feeTag: 'Debit Card', perk: 'Federal Bank festive instant sale discounts', cashbackPercent: 0.5, maxCap: 400, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' },
+        { id: 'debit-au-royale', cardName: 'AU Bank Royale Debit', bank: 'AU Small Finance', cardType: 'debit', popular: false, feeTag: 'Debit Card', perk: 'AU Rewardz + AU debit merchant discounts', cashbackPercent: 1, maxCap: 500, eligibleBrands: ['ALL_ONLINE'], referralTrackingUrl: '' }
       ];
 
       function safeReadLS(key, fallback) {
-        try {
-          const v = localStorage.getItem(key);
-          return v ? JSON.parse(v) : fallback;
-        } catch {
-          return fallback;
-        }
+        try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
       }
-
       function safeWriteLS(key, val) {
-        try {
-          localStorage.setItem(key, JSON.stringify(val));
-        } catch {
-          // ignore
-        }
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
       }
 
-      // Decode Firestore REST API value format into plain JS
       function decodeFirestoreValue(v) {
         if (!v || typeof v !== 'object') return null;
         if ('stringValue' in v) return v.stringValue;
@@ -210,12 +470,9 @@
         if ('mapValue' in v) return decodeFirestoreFields(v.mapValue.fields || {});
         return null;
       }
-
       function decodeFirestoreFields(fields) {
         const out = {};
-        for (const [k, val] of Object.entries(fields || {})) {
-          out[k] = decodeFirestoreValue(val);
-        }
+        for (const [k, val] of Object.entries(fields || {})) out[k] = decodeFirestoreValue(val);
         return out;
       }
 
@@ -223,12 +480,8 @@
         const res = await fetch(`${FIRESTORE_BASE}/${name}?pageSize=100`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
-        return (json.documents || []).map((doc) => {
-          const id = doc.name.split('/').pop();
-          return { id, ...decodeFirestoreFields(doc.fields) };
-        });
+        return (json.documents || []).map((doc) => ({ id: doc.name.split('/').pop(), ...decodeFirestoreFields(doc.fields) }));
       }
-
       async function fetchDoc(path) {
         const res = await fetch(`${FIRESTORE_BASE}/${path}`);
         if (!res.ok) return null;
@@ -236,34 +489,98 @@
         return decodeFirestoreFields(json.fields || {});
       }
 
+      function normalizeBankKey(bankName) {
+        const b = String(bankName || '').toLowerCase();
+        if (b.includes('hdfc')) return 'hdfc';
+        if (b.includes('sbi') || b.includes('state bank')) return 'sbi';
+        if (b.includes('icici')) return 'icici';
+        if (b.includes('axis')) return 'axis';
+        if (b.includes('kotak')) return 'kotak';
+        if (b.includes('indusind')) return 'indusind';
+        if (b.includes('idfc')) return 'idfc';
+        if (b.includes('au ')) return 'au';
+        if (b.includes('yes')) return 'yes';
+        if (b.includes('hsbc')) return 'hsbc';
+        if (b.includes('rbl')) return 'rbl';
+        if (b.includes('baroda') || b.includes('bob')) return 'bob';
+        if (b.includes('pnb') || b.includes('punjab')) return 'pnb';
+        if (b.includes('canara')) return 'canara';
+        if (b.includes('federal')) return 'federal';
+        if (b.includes('standard chartered')) return 'sc';
+        if (b.includes('amex') || b.includes('american express')) return 'amex';
+        if (b.includes('onecard')) return 'onecard';
+        return b.trim();
+      }
+
       const state = {
         offers: FALLBACK_OFFERS,
         banks: FALLBACK_BANKS,
-        cards: FALLBACK_CARDS,
+        cards: ALL_INDIAN_CARDS.slice(),
         cartAmount: 4000,
         ownedCardIds: new Set(safeReadLS(LS_CARDS, ['card-sbi-cashback'])),
         earnedTotal: Number(safeReadLS(LS_EARNED, 0)) || 0,
+        cardTab: 'popular',
+        bankFilter: 'All',
+        cardSearch: '',
+        categoryFilter: 'All',
         brandFilter: 'All',
         search: '',
         isLive: false,
         lastSyncedAt: null
       };
 
-      function fmtINR(n) {
-        return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
-      }
-
+      function fmtINR(n) { return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN'); }
       function escapeHtml(s) {
-        return String(s || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
 
-      function brandColor(brand) {
-        return BRAND_COLORS[brand] || '#4F46E5';
+      function getBrandColor(brand) {
+        const palette = ['#4F46E5', '#2563EB', '#059669', '#EA580C', '#E11D48', '#7C3AED', '#0D9488', '#D97706'];
+        let h = 0;
+        for (let i = 0; i < brand.length; i++) h = brand.charCodeAt(i) + ((h << 5) - h);
+        return palette[Math.abs(h) % palette.length];
+      }
+
+      function getBrandLogoUrl(brand, explicitLogoUrl) {
+        if (explicitLogoUrl && String(explicitLogoUrl).startsWith('https://')) return explicitLogoUrl;
+        const key = String(brand || '').toLowerCase().trim();
+        let domain = BRAND_DOMAINS[key];
+        if (!domain) {
+          for (const [k, d] of Object.entries(BRAND_DOMAINS)) {
+            if (key.includes(k)) { domain = d; break; }
+          }
+        }
+        if (!domain) {
+          const slug = key.replace(/[^a-z0-9]/g, '');
+          domain = slug ? `${slug}.com` : '';
+        }
+        return domain ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128` : '';
+      }
+
+      function renderBrandLogoHtml(brand, explicitLogoUrl, sizeClass) {
+        const url = getBrandLogoUrl(brand, explicitLogoUrl);
+        const initials = escapeHtml(String(brand || 'BR').replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || 'BR');
+        const bg = getBrandColor(brand);
+        if (!url) {
+          return `<span class="${sizeClass} rounded-xl text-white font-extrabold text-xs flex items-center justify-center shrink-0" style="background:${bg}">${initials}</span>`;
+        }
+        return `
+          <span class="${sizeClass} rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-xs relative">
+            <img src="${escapeHtml(url)}" alt="${escapeHtml(brand)} logo" class="brand-logo-img w-full h-full object-contain" data-initials="${initials}" data-bg="${bg}" />
+          </span>
+        `;
+      }
+
+      function attachLogoFallbacks(root) {
+        root.querySelectorAll('.brand-logo-img').forEach((img) => {
+          img.addEventListener('error', () => {
+            const parent = img.parentElement;
+            if (!parent) return;
+            parent.style.background = img.dataset.bg || '#4F46E5';
+            parent.className = parent.className.replace('bg-white', '') + ' text-white font-extrabold text-[11px]';
+            parent.innerHTML = img.dataset.initials || 'BR';
+          }, { once: true });
+        });
       }
 
       function showToast(msg) {
@@ -271,7 +588,7 @@
         el.textContent = msg;
         el.classList.remove('hidden');
         clearTimeout(el._t);
-        el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+        el._t = setTimeout(() => el.classList.add('hidden'), 2800);
       }
 
       function copyText(text) {
@@ -281,14 +598,10 @@
         fallbackCopy(text);
         return Promise.resolve();
       }
-
       function fallbackCopy(text) {
         const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
         try { document.execCommand('copy'); } catch {}
         ta.remove();
       }
@@ -298,9 +611,7 @@
         if (cart < min) return 0;
         const val = Number(offer.discountValue) || 0;
         const cap = Number(offer.maxCap) || val;
-        if (offer.discountType === 'percent') {
-          return Math.min((cart * val) / 100, cap > 0 ? cap : cart);
-        }
+        if (offer.discountType === 'percent') return Math.min((cart * val) / 100, cap > 0 ? cap : cart);
         return Math.min(val, cart);
       }
 
@@ -309,8 +620,9 @@
         const afterCoupon = Math.max(0, cart - coupon);
         let bankInstant = 0;
         if (card) {
+          const cardBankKey = normalizeBankKey(card.bank);
           for (const b of state.banks) {
-            if (b.brand === offer.brand && b.bank === card.bank && afterCoupon >= (Number(b.minOrder) || 0)) {
+            if (b.brand.toLowerCase() === offer.brand.toLowerCase() && normalizeBankKey(b.bank) === cardBankKey && afterCoupon >= (Number(b.minOrder) || 0)) {
               const s = Math.min((afterCoupon * (Number(b.discountPercent) || 0)) / 100, Number(b.maxCap) || afterCoupon);
               if (s > bankInstant) bankInstant = s;
             }
@@ -318,9 +630,15 @@
         }
         const afterBank = Math.max(0, afterCoupon - bankInstant);
         let cardCb = 0;
-        if (card && Array.isArray(card.eligibleBrands) && card.eligibleBrands.includes(offer.brand)) {
-          const effRate = (card.id === 'card-hdfc-swiggy' && offer.brand !== 'Swiggy') ? 5 : (Number(card.cashbackPercent) || 0);
-          cardCb = Math.min((afterBank * effRate) / 100, Number(card.maxCap) || afterBank);
+        if (card && Array.isArray(card.eligibleBrands)) {
+          const isAllOnline = card.eligibleBrands.includes('ALL_ONLINE');
+          const matchesBrand = isAllOnline || card.eligibleBrands.some((eb) => offer.brand.toLowerCase().includes(eb.toLowerCase()));
+          if (matchesBrand) {
+            let effRate = Number(card.cashbackPercent) || 0;
+            if (card.id === 'card-hdfc-swiggy' && !offer.brand.toLowerCase().includes('swiggy')) effRate = 5;
+            if (card.id === 'card-axis-ace' && !['swiggy', 'zomato'].some((x) => offer.brand.toLowerCase().includes(x))) effRate = 1.5;
+            cardCb = Math.min((afterBank * effRate) / 100, Number(card.maxCap) || afterBank);
+          }
         }
         return {
           card,
@@ -340,58 +658,151 @@
         return best;
       }
 
+      function brandPriorityScore(brand) {
+        const idx = PRIORITY_BRANDS.findIndex((p) => String(brand || '').toLowerCase().includes(p.toLowerCase()));
+        return idx === -1 ? 999 : idx;
+      }
+
+      function populateBankFilterOptions() {
+        const sel = document.getElementById('bankFilterSelect');
+        const current = state.bankFilter;
+        const banks = Array.from(new Set(state.cards.map((c) => c.bank))).sort((a, b) => a.localeCompare(b));
+        sel.innerHTML = `<option value="All">All Indian Banks (${banks.length})</option>` + banks.map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+        sel.value = banks.includes(current) ? current : 'All';
+      }
+
+      function renderApplyCardTile(c) {
+        const isLtf = String(c.feeTag || '').toLowerCase().includes('lifetime free');
+        return `
+          <div class="rounded-2xl border border-slate-200 p-3.5 flex flex-col justify-between gap-3 bg-slate-50/70 hover:border-indigo-300 transition">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-wide text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md">${escapeHtml(c.bank)}</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${isLtf ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${escapeHtml(c.feeTag || 'Credit Card')}</span>
+              </div>
+              <div class="font-extrabold text-sm text-slate-900">${escapeHtml(c.cardName)}</div>
+              <p class="text-[11px] text-slate-600 leading-snug">${escapeHtml(c.perk || `Up to ${c.cashbackPercent}% cashback on partner brands`)}</p>
+            </div>
+            <button type="button" data-apply-url="${escapeHtml(c.referralTrackingUrl || '')}" data-card-name="${escapeHtml(c.cardName)}" class="apply-card-btn w-full py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-extrabold transition">
+              Apply Now →
+            </button>
+          </div>
+        `;
+      }
+
+      function renderApplySections() {
+        const creditCards = state.cards.filter((c) => (c.cardType || 'credit') === 'credit');
+        const featured = creditCards.filter((c) => c.popular).slice(0, 4);
+        document.getElementById('featuredApplyCardsGrid').innerHTML = featured.map(renderApplyCardTile).join('');
+        document.getElementById('modalApplyCardsList').innerHTML = creditCards.slice(0, 12).map(renderApplyCardTile).join('');
+      }
+
       function renderControls() {
         document.getElementById('earnedTotalDisplay').textContent = fmtINR(state.earnedTotal);
         document.getElementById('cardsSelectedCount').textContent = `${state.ownedCardIds.size} selected`;
 
-        document.getElementById('ownedCardsContainer').innerHTML = state.cards.map((c) => {
-          const on = state.ownedCardIds.has(c.id);
+        // Update Card Type Tabs
+        document.querySelectorAll('.card-tab-btn').forEach((btn) => {
+          const active = btn.dataset.cardTab === state.cardTab;
+          btn.className = `card-tab-btn px-3 py-1 rounded-lg text-xs font-bold transition ${
+            active ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+          }`;
+        });
+
+        // Filter Cards by Tab, Bank, Search
+        const cq = state.cardSearch.trim().toLowerCase();
+        const visibleCards = state.cards.filter((c) => {
+          if (state.cardTab === 'popular' && !c.popular && !state.ownedCardIds.has(c.id)) return false;
+          if (state.cardTab === 'credit' && (c.cardType || 'credit') !== 'credit') return false;
+          if (state.cardTab === 'debit' && c.cardType !== 'debit') return false;
+          if (state.bankFilter !== 'All' && c.bank !== state.bankFilter) return false;
+          if (cq && !`${c.cardName} ${c.bank} ${c.cardType}`.toLowerCase().includes(cq)) return false;
+          return true;
+        });
+
+        const container = document.getElementById('ownedCardsContainer');
+        if (visibleCards.length === 0) {
+          container.innerHTML = `<span class="text-xs text-slate-400 py-2">No matching cards found. Try switching tabs or clearing your bank filter.</span>`;
+        } else {
+          container.innerHTML = visibleCards.map((c) => {
+            const on = state.ownedCardIds.has(c.id);
+            const isDebit = c.cardType === 'debit';
+            return `
+              <button type="button" data-card-id="${escapeHtml(c.id)}" class="card-toggle-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold border transition ${
+                on
+                  ? (isDebit ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-indigo-600 text-white border-indigo-600 shadow-xs')
+                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+              }">
+                <span>${on ? '✓' : '+'} ${escapeHtml(c.cardName)}</span>
+                <span class="text-[9px] uppercase px-1.5 py-0.2 rounded-full ${
+                  on ? 'bg-white/20 text-white' : (isDebit ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600')
+                }">${isDebit ? 'Debit' : 'Credit'}</span>
+              </button>
+            `;
+          }).join('');
+        }
+
+        // Categories
+        const cats = ['All', ...Array.from(new Set(state.offers.map((o) => o.category || 'Shopping')))].slice(0, 8);
+        document.getElementById('categoryStrip').innerHTML = cats.map((cat) => {
+          const active = state.categoryFilter === cat;
           return `
-            <button type="button" data-card-id="${escapeHtml(c.id)}" class="card-toggle-btn px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
-              on
-                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-            }">
-              ${on ? '✓ ' : '+ '}${escapeHtml(c.cardName)}
-            </button>
+            <button type="button" data-cat="${escapeHtml(cat)}" class="cat-filter-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+              active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+            }">${escapeHtml(cat)}</button>
           `;
         }).join('');
 
-        const brands = ['All', ...Array.from(new Set(state.offers.map((o) => o.brand)))];
-        document.getElementById('brandFilterStrip').innerHTML = brands.map((b) => {
+        // Brands with logos sorted by priority Indian brands first
+        const uniqueBrands = Array.from(new Set(state.offers.map((o) => o.brand)))
+          .sort((a, b) => brandPriorityScore(a) - brandPriorityScore(b) || a.localeCompare(b));
+
+        const brandStripEl = document.getElementById('brandFilterStrip');
+        brandStripEl.innerHTML = `
+          <button type="button" data-brand="All" class="brand-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
+            state.brandFilter === 'All' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+          }">All Brands</button>
+        ` + uniqueBrands.slice(0, 20).map((b) => {
           const active = state.brandFilter === b;
+          const sampleOffer = state.offers.find((o) => o.brand === b);
           return `
-            <button type="button" data-brand="${escapeHtml(b)}" class="brand-filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition ${
-              active
-                ? 'bg-slate-900 text-white border-slate-900'
-                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-            }">${escapeHtml(b)}</button>
+            <button type="button" data-brand="${escapeHtml(b)}" class="brand-filter-btn shrink-0 inline-flex items-center gap-1.5 pl-1.5 pr-3 py-1 rounded-full text-xs font-bold border transition ${
+              active ? 'bg-indigo-50 text-indigo-800 border-indigo-400 ring-1 ring-indigo-300' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
+            }">
+              ${renderBrandLogoHtml(b, sampleOffer && sampleOffer.logoUrl, 'w-5 h-5')}
+              <span>${escapeHtml(b)}</span>
+            </button>
           `;
         }).join('');
+        attachLogoFallbacks(brandStripEl);
       }
 
       function renderDeals() {
         const q = state.search.trim().toLowerCase();
-        const filtered = state.offers.filter((o) => {
-          if (state.brandFilter !== 'All' && o.brand !== state.brandFilter) return false;
-          if (q && !`${o.brand} ${o.title} ${o.code} ${o.category}`.toLowerCase().includes(q)) return false;
-          return true;
-        });
+        const filtered = state.offers
+          .filter((o) => {
+            if (state.categoryFilter !== 'All' && (o.category || 'Shopping') !== state.categoryFilter) return false;
+            if (state.brandFilter !== 'All' && o.brand !== state.brandFilter) return false;
+            if (q && !`${o.brand} ${o.title} ${o.code} ${o.category}`.toLowerCase().includes(q)) return false;
+            return true;
+          })
+          .sort((a, b) => brandPriorityScore(a.brand) - brandPriorityScore(b.brand));
 
         const ownedPool = state.cards.filter((c) => state.ownedCardIds.has(c.id));
-        const unownedPool = state.cards.filter((c) => !state.ownedCardIds.has(c.id));
+        const unownedCreditPool = state.cards.filter((c) => !state.ownedCardIds.has(c.id) && (c.cardType || 'credit') === 'credit');
 
         document.getElementById('dealsHeading').textContent = `Showing ${filtered.length} stacked ${filtered.length === 1 ? 'deal' : 'deals'} for ${fmtINR(state.cartAmount)} cart`;
         document.getElementById('dataSourceTag').textContent = state.isLive ? 'Live Firestore Database' : 'Offline Sample Preview';
 
+        const grid = document.getElementById('dealsGrid');
         if (filtered.length === 0) {
-          document.getElementById('dealsGrid').innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300 text-sm text-slate-500">No matching deals found. Try clearing your search or brand filter.</div>`;
+          grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300 text-sm text-slate-500">No matching deals found. Try clearing your search or filter.</div>`;
           return;
         }
 
-        document.getElementById('dealsGrid').innerHTML = filtered.map((o) => {
+        grid.innerHTML = filtered.map((o) => {
           const bestOwned = bestFromPool(o, state.cartAmount, ownedPool);
-          const bestUnowned = bestFromPool(o, state.cartAmount, unownedPool);
+          const bestUnowned = bestFromPool(o, state.cartAmount, unownedCreditPool);
           const extraGain = bestUnowned.total - bestOwned.total;
           const effPrice = Math.max(0, state.cartAmount - bestOwned.total);
 
@@ -400,7 +811,7 @@
               <div class="space-y-3">
                 <div class="flex items-start justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-10 h-10 rounded-xl text-white font-extrabold text-xs flex items-center justify-center shrink-0" style="background:${brandColor(o.brand)}">${escapeHtml(o.brand.slice(0, 2).toUpperCase())}</span>
+                    ${renderBrandLogoHtml(o.brand, o.logoUrl, 'w-11 h-11')}
                     <div class="min-w-0">
                       <div class="font-extrabold text-slate-900 text-sm truncate">${escapeHtml(o.brand)}</div>
                       <div class="text-[11px] text-slate-500">${escapeHtml(o.category || 'Shopping')} · Min ${fmtINR(o.minOrder || 0)}</div>
@@ -411,20 +822,20 @@
                   </span>
                 </div>
 
-                <h3 class="font-bold text-slate-900 text-sm leading-snug">${escapeHtml(o.title)}</h3>
+                <h3 class="font-bold text-slate-900 text-sm leading-snug line-clamp-2">${escapeHtml(o.title)}</h3>
 
                 <div class="bg-slate-50 rounded-xl p-3 text-xs space-y-1 border border-slate-100">
-                  <div class="flex justify-between">
-                    <span class="text-slate-600">1. Coupon (<span class="font-mono font-bold text-indigo-800">${escapeHtml(o.code)}</span>)</span>
-                    <span class="font-bold text-slate-900">-${fmtINR(bestOwned.coupon)}</span>
+                  <div class="flex justify-between gap-2">
+                    <span class="text-slate-600 truncate">1. Coupon (<span class="font-mono font-bold text-indigo-800">${escapeHtml(o.code)}</span>)</span>
+                    <span class="font-bold text-slate-900 shrink-0">-${fmtINR(bestOwned.coupon)}</span>
                   </div>
-                  <div class="flex justify-between">
-                    <span class="text-slate-600">2. Bank Instant (${escapeHtml(bestOwned.card ? bestOwned.card.bank : 'None')})</span>
-                    <span class="font-bold ${bestOwned.bankInstant > 0 ? 'text-emerald-700' : 'text-slate-400'}">-${fmtINR(bestOwned.bankInstant)}</span>
+                  <div class="flex justify-between gap-2">
+                    <span class="text-slate-600 truncate">2. Bank Instant (${escapeHtml(bestOwned.card ? bestOwned.card.bank : 'None')})</span>
+                    <span class="font-bold shrink-0 ${bestOwned.bankInstant > 0 ? 'text-emerald-700' : 'text-slate-400'}">-${fmtINR(bestOwned.bankInstant)}</span>
                   </div>
-                  <div class="flex justify-between">
-                    <span class="text-slate-600">3. Card Cashback (${escapeHtml(bestOwned.card ? bestOwned.card.cardName : 'None')})</span>
-                    <span class="font-bold ${bestOwned.cardCb > 0 ? 'text-indigo-700' : 'text-slate-400'}">-${fmtINR(bestOwned.cardCb)}</span>
+                  <div class="flex justify-between gap-2">
+                    <span class="text-slate-600 truncate">3. Card Cashback (${escapeHtml(bestOwned.card ? bestOwned.card.cardName : 'None')})</span>
+                    <span class="font-bold shrink-0 ${bestOwned.cardCb > 0 ? 'text-indigo-700' : 'text-slate-400'}">-${fmtINR(bestOwned.cardCb)}</span>
                   </div>
                   <div class="pt-1.5 mt-1.5 border-t border-slate-200 flex justify-between items-center">
                     <span class="font-bold text-slate-800">Effective Price</span>
@@ -438,7 +849,7 @@
                 ${bestUnowned.card && extraGain >= 50 ? `
                   <div class="flex items-center justify-between gap-2 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
                     <div class="text-[11px] text-amber-950 leading-tight">
-                      Earn <strong>${fmtINR(extraGain)} more</strong> with <strong>${escapeHtml(bestUnowned.card.cardName)}</strong>
+                      ${ownedPool.length === 0 ? 'No card? ' : ''}Earn <strong>${fmtINR(extraGain)} more</strong> with <strong>${escapeHtml(bestUnowned.card.cardName)}</strong>
                     </div>
                     <button type="button" data-apply-url="${escapeHtml(bestUnowned.card.referralTrackingUrl || '')}" data-card-name="${escapeHtml(bestUnowned.card.cardName)}" class="apply-card-btn shrink-0 px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-extrabold transition">
                       Apply →
@@ -454,12 +865,51 @@
             </article>
           `;
         }).join('');
+        attachLogoFallbacks(grid);
       }
 
       function renderAll() {
+        populateBankFilterOptions();
         renderControls();
         renderDeals();
+        renderApplySections();
         if (window.lucide) window.lucide.createIcons();
+      }
+
+      function setCartAmount(val, syncInput) {
+        const clean = Math.max(0, Math.min(500000, Number(val) || 0));
+        state.cartAmount = clean;
+        if (syncInput) document.getElementById('cartAmountInput').value = clean || '';
+        document.getElementById('cartAmountSlider').value = Math.min(50000, Math.max(500, clean));
+        renderDeals();
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function openApplyModal() {
+        document.getElementById('applyCardModal').classList.remove('hidden');
+      }
+      function closeApplyModal() {
+        document.getElementById('applyCardModal').classList.add('hidden');
+      }
+
+      function mergeLiveCards(liveCards) {
+        const byId = new Map(ALL_INDIAN_CARDS.map((c) => [c.id, { ...c }]));
+        for (const lc of liveCards) {
+          if (byId.has(lc.id)) {
+            const existing = byId.get(lc.id);
+            byId.set(lc.id, {
+              ...existing,
+              ...lc,
+              cardType: lc.cardType || existing.cardType,
+              popular: lc.popular !== undefined ? lc.popular : existing.popular,
+              feeTag: lc.feeTag || existing.feeTag,
+              perk: lc.perk || existing.perk
+            });
+          } else {
+            byId.set(lc.id, { cardType: 'credit', popular: true, ...lc });
+          }
+        }
+        return Array.from(byId.values());
       }
 
       async function loadLiveFirestoreData() {
@@ -476,10 +926,9 @@
             fetchCollection('credit_cards'),
             fetchDoc('metadata/sync_status')
           ]);
-
           if (coupons.length > 0) state.offers = coupons;
           if (banks.length > 0) state.banks = banks;
-          if (cards.length > 0) state.cards = cards;
+          if (cards.length > 0) state.cards = mergeLiveCards(cards);
           state.isLive = true;
           state.lastSyncedAt = meta && meta.lastSyncedAt ? meta.lastSyncedAt : null;
 
@@ -497,30 +946,31 @@
         renderAll();
       }
 
-      // Event Listeners
-      document.getElementById('cartAmountSlider').addEventListener('input', (e) => {
-        state.cartAmount = Number(e.target.value) || 500;
-        document.getElementById('cartAmountInput').value = state.cartAmount;
-        renderDeals();
-        if (window.lucide) window.lucide.createIcons();
-      });
-
-      document.getElementById('cartAmountInput').addEventListener('input', (e) => {
-        const v = Math.max(100, Math.min(100000, Number(e.target.value) || 100));
-        state.cartAmount = v;
-        document.getElementById('cartAmountSlider').value = Math.min(25000, v);
-        renderDeals();
-        if (window.lucide) window.lucide.createIcons();
-      });
-
+      // Listeners
+      document.getElementById('cartAmountSlider').addEventListener('input', (e) => setCartAmount(e.target.value, true));
+      document.getElementById('cartAmountInput').addEventListener('input', (e) => setCartAmount(e.target.value, false));
       document.getElementById('searchInput').addEventListener('input', (e) => {
         state.search = e.target.value;
         renderDeals();
         if (window.lucide) window.lucide.createIcons();
       });
-
+      document.getElementById('bankFilterSelect').addEventListener('change', (e) => {
+        state.bankFilter = e.target.value;
+        if (state.bankFilter !== 'All' && state.cardTab === 'popular') state.cardTab = 'credit';
+        renderControls();
+      });
+      document.getElementById('cardSearchInput').addEventListener('input', (e) => {
+        state.cardSearch = e.target.value;
+        if (state.cardSearch.trim() && state.cardTab === 'popular') state.cardTab = 'credit';
+        renderControls();
+      });
+      document.getElementById('clearCardsBtn').addEventListener('click', () => {
+        state.ownedCardIds.clear();
+        safeWriteLS(LS_CARDS, []);
+        renderAll();
+        showToast('Cleared cards — showing Store Coupons + best card recommendations!');
+      });
       document.getElementById('refreshLiveBtn').addEventListener('click', loadLiveFirestoreData);
-
       document.getElementById('resetEarnedBtn').addEventListener('click', () => {
         state.earnedTotal = 0;
         safeWriteLS(LS_EARNED, 0);
@@ -528,7 +978,27 @@
         showToast('Savings counter reset to ₹0');
       });
 
+      document.getElementById('openApplyModalTopBtn').addEventListener('click', openApplyModal);
+      document.getElementById('openApplyModalNavBtn').addEventListener('click', openApplyModal);
+      document.getElementById('openApplyModalBannerBtn').addEventListener('click', openApplyModal);
+      document.getElementById('openApplyModalSectionBtn').addEventListener('click', openApplyModal);
+      document.getElementById('closeApplyModalBtn').addEventListener('click', closeApplyModal);
+      document.getElementById('applyCardModal').addEventListener('click', (e) => {
+        if (e.target.id === 'applyCardModal') closeApplyModal();
+      });
+
       document.addEventListener('click', (e) => {
+        const presetBtn = e.target.closest('.preset-amt-btn');
+        if (presetBtn) {
+          setCartAmount(presetBtn.dataset.presetAmt, true);
+          return;
+        }
+        const tabBtn = e.target.closest('.card-tab-btn');
+        if (tabBtn) {
+          state.cardTab = tabBtn.dataset.cardTab;
+          renderControls();
+          return;
+        }
         const cardBtn = e.target.closest('.card-toggle-btn');
         if (cardBtn) {
           const id = cardBtn.dataset.cardId;
@@ -538,14 +1008,18 @@
           renderAll();
           return;
         }
-
+        const catBtn = e.target.closest('.cat-filter-btn');
+        if (catBtn) {
+          state.categoryFilter = catBtn.dataset.cat;
+          renderAll();
+          return;
+        }
         const brandBtn = e.target.closest('.brand-filter-btn');
         if (brandBtn) {
           state.brandFilter = brandBtn.dataset.brand;
           renderAll();
           return;
         }
-
         const copyBtn = e.target.closest('.copy-open-btn');
         if (copyBtn) {
           const code = copyBtn.dataset.copyCode;
@@ -559,13 +1033,10 @@
               document.getElementById('earnedTotalDisplay').textContent = fmtINR(state.earnedTotal);
             }
             showToast(`Copied "${code}" — opening ${brand}...`);
-            if (url && url.startsWith('https://')) {
-              window.open(url, '_blank', 'noopener,noreferrer');
-            }
+            if (url && url.startsWith('https://')) window.open(url, '_blank', 'noopener,noreferrer');
           });
           return;
         }
-
         const applyBtn = e.target.closest('.apply-card-btn');
         if (applyBtn) {
           const url = applyBtn.dataset.applyUrl;
@@ -574,7 +1045,7 @@
             showToast(`Opening ${name} partner page...`);
             window.open(url, '_blank', 'noopener,noreferrer');
           } else {
-            showToast(`Add your Cuelinks referral link for ${name} in credit_card_offers.json`);
+            showToast(`Add your Cuelinks referral link for ${name} in credit_card_offers.json to earn commission`);
           }
         }
       });
