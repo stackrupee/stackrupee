@@ -1,236 +1,143 @@
 import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import admin from 'firebase-admin';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const isDryRun = process.argv.includes('--dry-run');
+const CUELINKS_API_KEY = process.env.CUELINKS_API_KEY;
+const SERVICE_ACCOUNT_RAW = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
 
-const CUELINKS_API_KEY = process.env.CUELINKS_API_KEY || '';
-const FIREBASE_SA_JSON = process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '';
-const BASE_URL = 'https://developers.cuelinks.com/pub_api/v3';
-
-const FOREIGN_PATTERN = /\b(UK|USA|US|AU|Australia|Canada|CA|Germany|DE|France|FR|UAE|Singapore|SG|Malaysia|MY|Europe|EU|Global|Japan|JP)\b/i;
-
-function attachSubId(rawUrl, subIdValue) {
-  if (!rawUrl) return '';
-  try {
-    const u = new URL(rawUrl);
-    u.searchParams.set('subid', subIdValue);
-    return u.toString();
-  } catch {
-    return rawUrl;
-  }
+if (!CUELINKS_API_KEY || !SERVICE_ACCOUNT_RAW) {
+  console.error('Missing CUELINKS_API_KEY or FIREBASE_SERVICE_ACCOUNT_JSON');
+  process.exit(1);
 }
 
-async function cuelinksGet(endpoint, params = {}) {
-  const url = new URL(`${BASE_URL}${endpoint}`);
-  for (const [k, v] of Object.entries(params)) {
-    if (v !== undefined && v !== null && v !== '') url.searchParams.set(k, String(v));
-  }
-  const res = await fetch(url, {
-    headers: {
-      Authorization: `Token ${CUELINKS_API_KEY}`,
-      Accept: 'application/json'
-    }
+admin.initializeApp({
+  credential: admin.credential.cert(JSON.parse(SERVICE_ACCOUNT_RAW)),
+});
+const db = admin.firestore();
+
+const FOREIGN_BLOCKLIST = /\b(uk|usa|us|australia|canada|germany|france|europe|singapore|uae|dubai|malaysia|philippines|indonesia|lebara|autodoc)\b/i;
+
+async function cuelinksGet(path) {
+  const res = await fetch(`https://www.cuelinks.com/api/v2${path}`, {
+    headers: { Authorization: `Token token=${CUELINKS_API_KEY}` },
   });
-  if (!res.ok) {
-    throw new Error(`${endpoint} HTTP ${res.status}: ${await res.text()}`);
-  }
+  if (!res.ok) throw new Error(`Cuelinks HTTP ${res.status} on ${path}`);
   return res.json();
 }
 
-async function getIndiaCountryId() {
-  try {
-    const json = await cuelinksGet('/countries', { per_page: 300 });
-    const list = Array.isArray(json.data) ? json.data : Array.isArray(json.countries) ? json.countries : [];
-    const india = list.find((c) => /^india$/i.test(String(c.name || c.country_name || '')) || String(c.iso_code || c.code || '').toUpperCase() === 'IN');
-    if (india && india.id) {
-      console.log(`[INFO] Found India country_id: ${india.id}`);
-      return india.id;
-    }
-  } catch (err) {
-    console.warn('[WARN] Could not fetch /countries:', err.message);
-  }
-  return null;
-}
+function parseOfferDiscount(title = '', desc = '') {
+  const text = `${title} ${desc}`;
+  const flatMatch = text.match(/(?:flat|save|off\s+of|rs\.?|₹)\s*₹?\s*(\d{2,5})/i);
+  const pctMatch = text.match(/(\d{1,2})\s*%/);
+  const minMatch = text.match(/min(?:imum)?(?:\s+order|\s+cart|\s+spend)?\s*(?:of\s*)?(?:rs\.?|₹)?\s*(\d{2,6})/i);
+  const capMatch = text.match(/(?:up\s*to|max(?:imum)?)\s*(?:rs\.?|₹)?\s*(\d{2,5})/i);
 
-function parseDiscountFromText(text) {
-  const str = String(text || '');
-  const pctMatch = str.match(/(\d+(?:\.\d+)?)\s*%/i);
-  const flatMatch = str.match(/(?:₹|Rs\.?|INR)\s*([0-9,]+)/i);
-  const capMatch = str.match(/(?:up\s*to|upto|max)\s*(?:₹|Rs\.?|INR)\s*([0-9,]+)/i);
-  const minMatch = str.match(/(?:min(?:imum)?(?:\s*order|\s*spend|\s*purchase)?|above|on\s*orders?\s*(?:of|above))\s*(?:₹|Rs\.?|INR)\s*([0-9,]+)/i);
-
-  const minOrder = minMatch ? Number(minMatch[1].replace(/,/g, '')) : 0;
   if (pctMatch) {
-    const val = Number(pctMatch[1]);
-    const cap = capMatch ? Number(capMatch[1].replace(/,/g, '')) : 1000;
-    return { discountType: 'percent', discountValue: val, maxCap: cap, minOrder };
+    const val = Math.min(90, Number(pctMatch[1]) || 10);
+    return {
+      discountType: 'percent',
+      discountValue: val,
+      maxCap: capMatch ? Number(capMatch[1]) : 500,
+      minOrder: minMatch ? Number(minMatch[1]) : 0,
+    };
   }
-  if (flatMatch) {
-    const val = Number(flatMatch[1].replace(/,/g, ''));
-    return { discountType: 'flat', discountValue: val, maxCap: val, minOrder };
-  }
-  return { discountType: 'percent', discountValue: 10, maxCap: 500, minOrder };
+  const flat = flatMatch ? Number(flatMatch[1]) : 100;
+  return {
+    discountType: 'flat',
+    discountValue: Math.min(5000, flat || 100),
+    maxCap: Math.min(5000, flat || 100),
+    minOrder: minMatch ? Number(minMatch[1]) : 0,
+  };
 }
 
-function isIndianBrand(name, offerObj) {
-  const n = String(name || '');
-  if (!n || FOREIGN_PATTERN.test(n)) return false;
-  const countries = offerObj.countries || offerObj.country || '';
-  if (Array.isArray(countries) && countries.length > 0) {
-    const hasIndia = countries.some((c) => /india|\bIN\b/i.test(typeof c === 'string' ? c : `${c.name || ''} ${c.code || ''}`));
-    if (!hasIndia) return false;
+async function commitInChunks(collectionName, items, idKey = 'id') {
+  const CHUNK_SIZE = 350;
+  for (let i = 0; i < items.length; i += CHUNK_SIZE) {
+    const batch = db.batch();
+    for (const item of items.slice(i, i + CHUNK_SIZE)) {
+      const docId = String(item[idKey]).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 100);
+      batch.set(db.collection(collectionName).doc(docId), item, { merge: true });
+    }
+    await batch.commit();
   }
-  return true;
 }
 
-async function fetchIndianDeals() {
-  if (!CUELINKS_API_KEY) {
-    throw new Error('CUELINKS_API_KEY is missing.');
-  }
-
-  const indiaId = await getIndiaCountryId();
-
-  // 1. Try Cuelinks /offers endpoint first (real coupon codes & titles)
+async function run() {
+  let indiaId = 252;
   try {
-    const offerParams = { per_page: 100 };
-    if (indiaId) offerParams.country_id = indiaId;
-    const json = await cuelinksGet('/offers', offerParams);
-    const rawOffers = Array.isArray(json.data) ? json.data : Array.isArray(json.offers) ? json.offers : [];
+    const countries = await cuelinksGet('/countries.json');
+    const india = (countries.countries || []).find((c) => /india/i.test(c.name));
+    if (india?.id) indiaId = india.id;
+  } catch (e) {
+    console.warn('Country lookup fallback to India ID 252:', e.message);
+  }
 
-    const indianOffers = rawOffers.filter((o) => {
-      const brand = o.campaign?.name || o.campaign_name || o.merchant || o.store_name || '';
-      return isIndianBrand(brand, o);
-    });
+  const offersMap = new Map();
+  const MAX_PAGES = 7;
+  const TARGET_DEALS = 550;
 
-    if (indianOffers.length > 0) {
-      console.log(`[INFO] Fetched ${indianOffers.length} live Indian offers from /offers.`);
-      return indianOffers.map((o) => {
-        const id = `cl_off_${o.id}`;
-        const brand = String(o.campaign?.name || o.campaign_name || o.merchant || 'Partner Store').trim();
-        const title = String(o.title || o.description || `Exclusive ${brand} Deal`).trim();
-        const code = String(o.coupon_code || o.code || 'AUTO-APPLIED').trim().toUpperCase() || 'AUTO-APPLIED';
-        const parsed = parseDiscountFromText(`${title} ${o.description || ''}`);
-        const rawUrl = o.affiliate_url || o.tracking_url || o.url || '';
-        const expRaw = o.end_date || o.expires_at || o.valid_till;
-        const expiresAt = expRaw ? new Date(expRaw) : new Date(Date.now() + 14 * 86400_000);
-        return {
+  for (let page = 1; page <= MAX_PAGES && offersMap.size < TARGET_DEALS; page++) {
+    try {
+      const data = await cuelinksGet(`/offers.json?country_id=${indiaId}&per_page=100&page=${page}`);
+      const list = data.offers || [];
+      if (list.length === 0) break;
+
+      for (const o of list) {
+        const brand = (o.campaign || o.merchant || '').trim();
+        const title = (o.title || `Exclusive ${brand} Offer`).trim();
+        const url = o.affiliate_url || o.url || '';
+        if (!brand || !url || FOREIGN_BLOCKLIST.test(brand)) continue;
+
+        const id = `cl_${o.id || offersMap.size + 1}`;
+        const parsed = parseOfferDiscount(title, o.description || '');
+        const category = (Array.isArray(o.categories) && o.categories[0]) ? String(o.categories[0]) : 'Shopping';
+
+        offersMap.set(id, {
           id,
           brand,
-          category: String(o.categories?.[0]?.name || o.category || 'Shopping').trim(),
+          category,
           title,
-          code,
+          code: (o.coupon_code && o.coupon_code.trim()) ? o.coupon_code.trim() : 'AUTO-APPLIED',
           discountType: parsed.discountType,
           discountValue: parsed.discountValue,
           maxCap: parsed.maxCap,
           minOrder: parsed.minOrder,
-          trackingUrl: attachSubId(rawUrl, `sr_${id}`),
-          expiresAt: isNaN(expiresAt.getTime()) ? new Date(Date.now() + 14 * 86400_000).toISOString() : expiresAt.toISOString(),
-          active: true,
-          updatedAt: new Date().toISOString()
-        };
-      });
+          trackingUrl: url,
+          logoUrl: o.image_url || '',
+          updatedAt: new Date().toISOString(),
+        });
+        if (offersMap.size >= TARGET_DEALS) break;
+      }
+      console.log(`Page ${page}: collected ${offersMap.size} Indian deals so far`);
+    } catch (err) {
+      console.warn(`Stopped on page ${page}:`, err.message);
+      break;
     }
-  } catch (err) {
-    console.warn('[WARN] /offers failed or needs read:offers scope, falling back to Indian /campaigns:', err.message);
   }
 
-  // 2. Fallback to Indian /campaigns
-  const campParams = { access_status: 'open', sort: 'epc_7d', order: 'desc', per_page: 100 };
-  if (indiaId) campParams.country_id = indiaId;
-  const json = await cuelinksGet('/campaigns', campParams);
-  const rawCampaigns = Array.isArray(json.data) ? json.data : [];
-  const indianCampaigns = rawCampaigns.filter((c) => isIndianBrand(c.name, c));
-  console.log(`[INFO] Fetched ${indianCampaigns.length} Indian campaigns from /campaigns.`);
-
-  return indianCampaigns.map((c) => {
-    const id = `cl_${c.id}`;
-    const brand = String(c.name || 'Partner Store').trim();
-    return {
-      id,
-      brand,
-      category: String(c.categories?.[0]?.name || c.category || 'Shopping').trim(),
-      title: String(c.description || `Exclusive ${brand} Cashback & Deals`).slice(0, 110).trim(),
-      code: 'AUTO-APPLIED',
-      discountType: 'percent',
-      discountValue: 10,
-      maxCap: 500,
-      minOrder: 0,
-      trackingUrl: attachSubId(c.tracking_url || c.affiliate_url || '', `sr_${id}`),
-      expiresAt: new Date(Date.now() + 14 * 86400_000).toISOString(),
-      active: true,
-      updatedAt: new Date().toISOString()
-    };
-  });
-}
-
-async function main() {
-  const activeCoupons = (await fetchIndianDeals()).filter((o) => o.trackingUrl);
-
-  const cardOffers = JSON.parse(
-    fs.readFileSync(path.join(__dirname, 'credit_card_offers.json'), 'utf8')
-  ).map((c) => ({
-    ...c,
-    referralTrackingUrl: attachSubId(c.referralTrackingUrl, `sr_card_${c.id}`)
-  }));
-
-  const bankOffers = JSON.parse(
-    fs.readFileSync(path.join(__dirname, 'bank_instant_offers.json'), 'utf8')
-  ).filter((b) => !b.expiresAt || new Date(b.expiresAt).getTime() > Date.now());
-
-  console.log(`[INFO] Syncing ${activeCoupons.length} Indian deals, ${bankOffers.length} bank promos, ${cardOffers.length} cards.`);
-
-  if (isDryRun) {
-    console.log('[DRY-RUN] Sample:', JSON.stringify(activeCoupons[0], null, 2));
-    return;
+  const finalOffers = Array.from(offersMap.values());
+  if (finalOffers.length > 0) {
+    await commitInChunks('coupons', finalOffers, 'id');
   }
 
-  if (!FIREBASE_SA_JSON) throw new Error('Missing FIREBASE_SERVICE_ACCOUNT_JSON.');
-  const serviceAccount = JSON.parse(FIREBASE_SA_JSON);
-  if (!admin.apps.length) {
-    admin.initializeApp({ credential: admin.credential.cert(serviceAccount) });
+  if (fs.existsSync('bank_instant_offers.json')) {
+    const banks = JSON.parse(fs.readFileSync('bank_instant_offers.json', 'utf8'));
+    if (Array.isArray(banks) && banks.length) await commitInChunks('bank_instant_offers', banks, 'id');
+  }
+  if (fs.existsSync('credit_card_offers.json')) {
+    const cards = JSON.parse(fs.readFileSync('credit_card_offers.json', 'utf8'));
+    if (Array.isArray(cards) && cards.length) await commitInChunks('credit_cards', cards, 'id');
   }
 
-  const db = admin.firestore();
-  const batch = db.batch();
-  const activeIds = new Set();
-
-  for (const coupon of activeCoupons) {
-    activeIds.add(coupon.id);
-    batch.set(db.collection('coupons').doc(coupon.id), coupon, { merge: true });
-  }
-  for (const bank of bankOffers) {
-    batch.set(db.collection('bank_instant_offers').doc(bank.id), { ...bank, updatedAt: new Date().toISOString() }, { merge: true });
-  }
-  for (const card of cardOffers) {
-    batch.set(db.collection('credit_cards').doc(card.id), { ...card, updatedAt: new Date().toISOString() }, { merge: true });
-  }
-
-  // Purge old foreign/expired deals cleanly
-  const existing = await db.collection('coupons').get();
-  let purged = 0;
-  existing.forEach((doc) => {
-    if (!activeIds.has(doc.id)) {
-      batch.delete(doc.ref);
-      purged += 1;
-    }
-  });
-
-  batch.set(db.collection('metadata').doc('sync_status'), {
+  await db.collection('metadata').doc('sync_status').set({
     lastSyncedAt: new Date().toISOString(),
-    activeCoupons: activeCoupons.length,
-    activeBankPromos: bankOffers.length,
-    activeCards: cardOffers.length,
-    purgedCoupons: purged
-  });
+    totalOffers: finalOffers.length,
+    source: 'Cuelinks India Multi-Page',
+  }, { merge: true });
 
-  await batch.commit();
-  console.log(`[SUCCESS] Synced ${activeCoupons.length} Indian deals; purged ${purged} old docs.`);
+  console.log(`Synced ${finalOffers.length} Indian deals successfully.`);
 }
 
-main().catch((err) => {
-  console.error('[ERROR]', err);
+run().catch((err) => {
+  console.error(err);
   process.exit(1);
 });
