@@ -417,28 +417,71 @@
         'makemytrip': 'makemytrip.com',
         'nykaa': 'nykaa.com',
         'tata cliq': 'tatacliq.com',
+        'tatacliq': 'tatacliq.com',
         'lenskart': 'lenskart.com',
         'bookmyshow': 'in.bookmyshow.com',
         'blinkit': 'blinkit.com',
+        'zepto': 'zeptonow.com',
         'domino\'s': 'dominos.co.in',
         'dominos': 'dominos.co.in',
         'decathlon': 'decathlon.in',
         'bigbasket': 'bigbasket.com',
+        'jiomart': 'jiomart.com',
         'boat': 'boat-lifestyle.com',
+        'noise': 'gonoise.com',
         'firstcry': 'firstcry.com',
+        'pepperfry': 'pepperfry.com',
         'mamaearth': 'mamaearth.in',
+        'plum': 'plumgoodness.com',
+        'minimalist': 'beminimalist.co',
+        'beardo': 'beardo.in',
+        'wow': 'buywow.in',
+        'sugar': 'in.sugarcosmetics.com',
         'cleartrip': 'cleartrip.com',
         'goibibo': 'goibibo.com',
+        'ixigo': 'ixigo.com',
+        'redbus': 'redbus.in',
+        'yatra': 'yatra.com',
+        'indigo': 'goindigo.in',
+        'air india': 'airindia.com',
         'pharmeasy': 'pharmeasy.in',
         '1mg': '1mg.com',
+        'netmeds': 'netmeds.com',
+        'apollo': 'apollopharmacy.in',
         'nike': 'nike.com',
         'puma': 'in.puma.com',
         'adidas': 'adidas.co.in',
+        'skechers': 'skechers.in',
+        'bata': 'bata.com',
+        'zara': 'zara.com',
+        'h&m': 'hm.com',
+        'levis': 'levi.in',
+        'titan': 'titan.co.in',
+        'tanishq': 'tanishq.co.in',
+        'caratlane': 'caratlane.com',
+        'oppo': 'oppo.com',
+        'realme': 'realme.com',
+        'oneplus': 'oneplus.in',
+        'samsung': 'samsung.com',
+        'lenovo': 'lenovo.com',
+        'dell': 'dell.com',
+        'hp': 'hp.com',
+        'reliance digital': 'reliancedigital.in',
+        'vijay sales': 'vijaysales.com',
+        'ferns n petals': 'fnp.com',
+        'fnp': 'fnp.com',
+        'igp': 'igp.com',
+        'udemy': 'udemy.com',
+        'coursera': 'coursera.org',
+        'udacity': 'udacity.com',
+        'hostinger': 'hostinger.in',
+        'godaddy': 'godaddy.com',
+        'uber': 'uber.com',
+        'kfc': 'online.kfc.co.in',
+        'pizza hut': 'pizzahut.co.in',
         'palmonas': 'palmonas.com',
         'reisemoto': 'reisemoto.com',
-        'big muscles': 'bigmusclesnutrition.com',
-        'uber': 'uber.com',
-        'zara': 'zara.com'
+        'big muscles': 'bigmusclesnutrition.com'
       };
 
       const FALLBACK_OFFERS = [
@@ -625,10 +668,6 @@
             if (key.includes(k)) { domain = d; break; }
           }
         }
-        if (!domain) {
-          const slug = key.replace(/[^a-z0-9]/g, '');
-          domain = slug ? `${slug}.com` : '';
-        }
         return domain ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128` : '';
       }
 
@@ -647,13 +686,17 @@
       }
 
       function attachLogoFallbacks(root) {
+        const swapToBadge = (img) => {
+          const parent = img.parentElement;
+          if (!parent) return;
+          parent.style.background = img.dataset.bg || '#4F46E5';
+          parent.className = parent.className.replace('bg-white', '') + ' text-white font-extrabold text-[11px]';
+          parent.innerHTML = img.dataset.initials || 'BR';
+        };
         root.querySelectorAll('.brand-logo-img').forEach((img) => {
-          img.addEventListener('error', () => {
-            const parent = img.parentElement;
-            if (!parent) return;
-            parent.style.background = img.dataset.bg || '#4F46E5';
-            parent.className = parent.className.replace('bg-white', '') + ' text-white font-extrabold text-[11px]';
-            parent.innerHTML = img.dataset.initials || 'BR';
+          img.addEventListener('error', () => swapToBadge(img), { once: true });
+          img.addEventListener('load', () => {
+            if (img.naturalWidth > 0 && img.naturalWidth <= 16) swapToBadge(img);
           }, { once: true });
         });
       }
