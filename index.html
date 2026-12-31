@@ -106,6 +106,7 @@
     .calc-slider-viewport { overflow: hidden; width: 100%; }
     .calc-slider-track { display: flex; width: 300%; transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
     .calc-slide { width: 33.333333%; flex-shrink: 0; }
+    .calc-slide:not(.calc-slide-active) { max-height: 0; overflow: hidden; padding-top: 0 !important; padding-bottom: 0 !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -309,7 +310,7 @@
       <div class="calc-slider-viewport rounded-2xl bg-slate-50/70 border border-slate-200/90">
         <div id="calcSliderTrack" class="calc-slider-track">
           <!-- SLIDE 1: Cart Value -->
-          <div class="calc-slide p-4 sm:p-5 space-y-3.5">
+          <div class="calc-slide calc-slide-active p-4 sm:p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-black">1</span>
@@ -513,7 +514,7 @@
     <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
       <p class="text-center sm:text-left">StackRupee is 100% free and never asks for credit/debit card numbers, CVVs, or bank logins. We may earn affiliate commissions on partner store &amp; card links at no extra cost to you.</p>
       <div class="flex items-center gap-3 shrink-0 font-semibold">
-        <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">v3.2</span><span>·</span><a href="https://stackrupee.com/privacy-policy.html" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800">Privacy Policy</a>
+        <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">v3.3</span><span>·</span><a href="https://stackrupee.com/privacy-policy.html" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800">Privacy Policy</a>
         <span>·</span>
         <span class="text-slate-600 font-medium">Customer Support &amp; Feedback: <a href="mailto:stackrupee@gmail.com" class="text-indigo-600 hover:text-indigo-800 font-bold underline">stackrupee@gmail.com</a></span>
       </div>
@@ -1574,7 +1575,12 @@
       function setCalcStep(stepIdx) {
         state.calcStep = Math.max(0, Math.min(2, Number(stepIdx) || 0));
         const track = document.getElementById('calcSliderTrack');
-        if (track) track.style.transform = `translateX(-${state.calcStep * 33.333333}%)`;
+        if (track) {
+          track.style.transform = `translateX(-${state.calcStep * 33.333333}%)`;
+          track.querySelectorAll('.calc-slide').forEach((sl, idx) => {
+            sl.classList.toggle('calc-slide-active', idx === state.calcStep);
+          });
+        }
         document.querySelectorAll('.calc-step-tab').forEach((btn) => {
           const s = Number(btn.dataset.calcStep);
           const active = s === state.calcStep;
