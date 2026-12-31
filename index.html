@@ -513,7 +513,7 @@
     <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
       <p class="text-center sm:text-left">StackRupee is 100% free and never asks for credit/debit card numbers, CVVs, or bank logins. We may earn affiliate commissions on partner store &amp; card links at no extra cost to you.</p>
       <div class="flex items-center gap-3 shrink-0 font-semibold">
-        <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">v3.1</span><span>·</span><a href="https://stackrupee.com/privacy-policy.html" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800">Privacy Policy</a>
+        <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">v3.2</span><span>·</span><a href="https://stackrupee.com/privacy-policy.html" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800">Privacy Policy</a>
         <span>·</span>
         <span class="text-slate-600 font-medium">Customer Support &amp; Feedback: <a href="mailto:stackrupee@gmail.com" class="text-indigo-600 hover:text-indigo-800 font-bold underline">stackrupee@gmail.com</a></span>
       </div>
@@ -734,10 +734,23 @@
         { id: 'fg_kfc_15', brand: 'KFC', category: 'Food & Grocery', title: 'Flat ₹100 Off on Buckets, Burgers & Combo Meals', code: 'KFC100', discountType: 'flat', discountValue: 100, maxCap: 100, minOrder: 499, trackingUrl: 'https://online.kfc.co.in' }
       ];
 
+      const CURATED_POPULAR_INDIAN_OFFERS = [
+        { id: 'pop_amazon_10', brand: 'Amazon', category: 'Shopping', title: 'Extra 10% Instant Bank + Cashback Savings on Electronics, Home & Daily Deals', code: 'AUTO-APPLIED', discountType: 'percent', discountValue: 10, maxCap: 500, minOrder: 500, trackingUrl: 'https://www.amazon.in/deals' },
+        { id: 'pop_flipkart_10', brand: 'Flipkart', category: 'Shopping', title: 'Extra 10% Off + Bank Card Savings on Mobiles, Fashion & Appliances', code: 'AUTO-APPLIED', discountType: 'percent', discountValue: 10, maxCap: 500, minOrder: 500, trackingUrl: 'https://www.flipkart.com/offers-store' },
+        { id: 'pop_myntra_20', brand: 'Myntra', category: 'Shopping', title: 'Extra 15% Off up to ₹400 on Fashion, Footwear & Accessories', code: 'MYNTRA15', discountType: 'percent', discountValue: 15, maxCap: 400, minOrder: 799, trackingUrl: 'https://www.myntra.com' },
+        { id: 'pop_ajio_20', brand: 'Ajio', category: 'Shopping', title: 'Extra 20% Off up to ₹500 on Trends, Indie & Branded Apparel', code: 'TRENDS', discountType: 'percent', discountValue: 20, maxCap: 500, minOrder: 799, trackingUrl: 'https://ajo.clnk.in/FAtE' },
+        { id: 'pop_nykaa_15', brand: 'Nykaa', category: 'Health & Beauty', title: 'Flat 15% Off up to ₹300 on Skincare, Makeup & Haircare', code: 'NYKAA15', discountType: 'percent', discountValue: 15, maxCap: 300, minOrder: 599, trackingUrl: 'https://www.nykaa.com' },
+        { id: 'pop_croma_10', brand: 'Croma', category: 'Shopping', title: 'Extra 10% Off up to ₹1,000 on Audio, Gadgets & Home Electronics', code: 'CROMA10', discountType: 'percent', discountValue: 10, maxCap: 1000, minOrder: 999, trackingUrl: 'https://www.croma.com' },
+        { id: 'pop_tatacliq_15', brand: 'Tata Cliq', category: 'Shopping', title: 'Extra 15% Off up to ₹500 on Watches, Fashion & Electronics', code: 'CLIQ15', discountType: 'percent', discountValue: 15, maxCap: 500, minOrder: 999, trackingUrl: 'https://www.tatacliq.com' },
+        { id: 'pop_mmt_12', brand: 'MakeMyTrip', category: 'Travel', title: 'Flat 12% Off up to ₹1,200 on Domestic Flights & Hotel Stays', code: 'MMTSAVE', discountType: 'percent', discountValue: 12, maxCap: 1200, minOrder: 999, trackingUrl: 'https://www.makemytrip.com' },
+        { id: 'pop_boat_15', brand: 'boAt', category: 'Shopping', title: 'Extra 15% Off on Airdopes, Rockerz, Smartwatches & Soundbars', code: 'BOAT15', discountType: 'percent', discountValue: 15, maxCap: 300, minOrder: 599, trackingUrl: 'https://www.boat-lifestyle.com' },
+        { id: 'pop_firstcry_25', brand: 'FirstCry', category: 'Shopping', title: 'Flat 25% Off up to ₹400 on Baby Gear, Fashion & Toys', code: 'FC25', discountType: 'percent', discountValue: 25, maxCap: 400, minOrder: 699, trackingUrl: 'https://www.firstcry.com' },
+        { id: 'pop_lenskart_20', brand: 'Lenskart', category: 'Shopping', title: 'Extra 20% Off up to ₹500 on Eyeglasses & Sunglasses', code: 'LK20', discountType: 'percent', discountValue: 20, maxCap: 500, minOrder: 999, trackingUrl: 'https://www.lenskart.com' },
+        { id: 'pop_igp_15', brand: 'IGP', category: 'Shopping', title: 'Flat 15% Off on Cakes, Flowers & Personalized Gifts', code: 'IGP15', discountType: 'percent', discountValue: 15, maxCap: 300, minOrder: 499, trackingUrl: 'https://clnk.in/FADx' }
+      ];
+
       const FALLBACK_OFFERS = [
-        { id: 'cl_4821', brand: 'Flipkart', category: 'Shopping', title: 'Flat ₹500 Off on Fashion & Electronics', code: 'FLPSAVE500', discountType: 'flat', discountValue: 500, maxCap: 500, minOrder: 2499, trackingUrl: 'https://www.flipkart.com' },
-        { id: 'cl_7310', brand: 'Amazon', category: 'Shopping', title: 'Flat ₹350 Off on Home & Kitchen Essentials', code: 'AMZHOME350', discountType: 'flat', discountValue: 350, maxCap: 350, minOrder: 1999, trackingUrl: 'https://www.amazon.in' },
-        { id: 'cl_5102', brand: 'Myntra', category: 'Shopping', title: 'Extra 20% Off up to ₹600 on Select Styles', code: 'MYNTRA20', discountType: 'percent', discountValue: 20, maxCap: 600, minOrder: 1999, trackingUrl: 'https://www.myntra.com' },
+        ...CURATED_POPULAR_INDIAN_OFFERS,
         ...CURATED_FOOD_GROCERY_OFFERS
       ];
 
@@ -816,12 +829,23 @@
 
       function prepareOffersList(rawOffers) {
         const normalized = rawOffers.map((o) => ({ ...o, category: normalizeOfferCategory(o) }));
+        const existingKeys = new Set(normalized.map((o) => `${String(o.brand).toLowerCase()}|${String(o.code).toLowerCase()}`));
+        // Always ensure India's top shopping & food brands have cart-friendly deals available alongside live synced deals
+        for (const pop of CURATED_POPULAR_INDIAN_OFFERS) {
+          const k = `${pop.brand.toLowerCase()}|${pop.code.toLowerCase()}`;
+          if (!existingKeys.has(k)) {
+            normalized.push({ ...pop, category: normalizeOfferCategory(pop) });
+            existingKeys.add(k);
+          }
+        }
         const foodCount = normalized.filter((o) => o.category === 'Food & Grocery').length;
-        if (foodCount < 6) {
-          const existingKeys = new Set(normalized.map((o) => `${String(o.brand).toLowerCase()}|${String(o.code).toLowerCase()}`));
+        if (foodCount < 8) {
           for (const fg of CURATED_FOOD_GROCERY_OFFERS) {
             const k = `${fg.brand.toLowerCase()}|${fg.code.toLowerCase()}`;
-            if (!existingKeys.has(k)) normalized.push({ ...fg });
+            if (!existingKeys.has(k)) {
+              normalized.push({ ...fg });
+              existingKeys.add(k);
+            }
           }
         }
         return normalized;
@@ -874,16 +898,21 @@
       ];
 
       const FALLBACK_BANKS = [
-        { id: 'bank-hdfc-flipkart-10', bank: 'HDFC Bank', brand: 'Flipkart', discountPercent: 10, maxCap: 1500, minOrder: 3000, label: '10% HDFC Instant Sale' },
-        { id: 'bank-icici-amazon-10', bank: 'ICICI Bank', brand: 'Amazon', discountPercent: 10, maxCap: 1250, minOrder: 2500, label: '10% ICICI Instant Sale' },
-        { id: 'bank-sbi-myntra-10', bank: 'SBI', brand: 'Myntra', discountPercent: 10, maxCap: 1000, minOrder: 2000, label: '10% SBI Instant Sale' },
+        { id: 'bank-hdfc-flipkart-10', bank: 'HDFC Bank', brand: 'Flipkart', discountPercent: 10, maxCap: 1500, minOrder: 500, label: '10% HDFC Instant Off' },
+        { id: 'bank-axis-flipkart-10', bank: 'Axis Bank', brand: 'Flipkart', discountPercent: 10, maxCap: 1500, minOrder: 500, label: '10% Axis Instant Off' },
+        { id: 'bank-icici-amazon-10', bank: 'ICICI Bank', brand: 'Amazon', discountPercent: 10, maxCap: 1500, minOrder: 500, label: '10% ICICI Instant Off' },
+        { id: 'bank-sbi-amazon-10', bank: 'SBI', brand: 'Amazon', discountPercent: 10, maxCap: 1500, minOrder: 500, label: '10% SBI Instant Off' },
+        { id: 'bank-sbi-myntra-10', bank: 'SBI', brand: 'Myntra', discountPercent: 10, maxCap: 1000, minOrder: 750, label: '10% SBI Instant Off' },
+        { id: 'bank-kotak-ajio-10', bank: 'Kotak Mahindra', brand: 'Ajio', discountPercent: 10, maxCap: 1000, minOrder: 750, label: '10% Kotak Instant Off' },
+        { id: 'bank-hdfc-nykaa-10', bank: 'HDFC Bank', brand: 'Nykaa', discountPercent: 10, maxCap: 500, minOrder: 500, label: '10% HDFC Instant Off' },
+        { id: 'bank-bob-croma-10', bank: 'Bank of Baroda', brand: 'Croma', discountPercent: 10, maxCap: 2000, minOrder: 900, label: '10% BoB Instant Off' },
+        { id: 'bank-icici-tatacliq-10', bank: 'ICICI Bank', brand: 'Tata Cliq', discountPercent: 10, maxCap: 1000, minOrder: 800, label: '10% ICICI Instant Off' },
+        { id: 'bank-hdfc-mmt-12', bank: 'HDFC Bank', brand: 'MakeMyTrip', discountPercent: 12, maxCap: 1500, minOrder: 900, label: '12% HDFC Instant Off' },
         { id: 'bank-axis-swiggy-15', bank: 'Axis Bank', brand: 'Swiggy', discountPercent: 15, maxCap: 150, minOrder: 499, label: '15% Axis Instant Off' },
-        { id: 'bank-kotak-ajio-10', bank: 'Kotak Mahindra', brand: 'Ajio', discountPercent: 10, maxCap: 1000, minOrder: 2500, label: '10% Kotak Instant Sale' },
-        { id: 'bank-bob-croma-10', bank: 'Bank of Baroda', brand: 'Croma', discountPercent: 10, maxCap: 2000, minOrder: 5000, label: '10% BoB Instant Sale' },
         { id: 'bank-axis-zomato-20', bank: 'Axis Bank', brand: 'Zomato', discountPercent: 20, maxCap: 120, minOrder: 399, label: '20% Axis Instant Off' },
-        { id: 'bank-hdfc-bigbasket-10', bank: 'HDFC Bank', brand: 'BigBasket', discountPercent: 10, maxCap: 250, minOrder: 1000, label: '10% HDFC Instant Off' },
-        { id: 'bank-icici-blinkit-10', bank: 'ICICI Bank', brand: 'Blinkit', discountPercent: 10, maxCap: 150, minOrder: 600, label: '10% ICICI Instant Off' },
-        { id: 'bank-sbi-jiomart-10', bank: 'SBI', brand: 'JioMart', discountPercent: 10, maxCap: 200, minOrder: 999, label: '10% SBI Instant Off' }
+        { id: 'bank-hdfc-bigbasket-10', bank: 'HDFC Bank', brand: 'BigBasket', discountPercent: 10, maxCap: 250, minOrder: 800, label: '10% HDFC Instant Off' },
+        { id: 'bank-icici-blinkit-10', bank: 'ICICI Bank', brand: 'Blinkit', discountPercent: 10, maxCap: 150, minOrder: 500, label: '10% ICICI Instant Off' },
+        { id: 'bank-sbi-jiomart-10', bank: 'SBI', brand: 'JioMart', discountPercent: 10, maxCap: 200, minOrder: 800, label: '10% SBI Instant Off' }
       ];
 
       // Comprehensive Indian Credit & Debit Card Catalog (merged with Firestore credit_cards)
@@ -1722,6 +1751,27 @@
           return brandPriorityScore(a.brand) - brandPriorityScore(b.brand);
         });
 
+        // Surface 1 top-saving deal per popular Indian brand (Amazon, Flipkart, Myntra, Ajio, Swiggy, Zomato, Nykaa, Croma, etc.) right at the top when browsing All Brands!
+        if (state.brandFilter === 'All' && !q) {
+          const spotlight = [];
+          const spotlightIds = new Set();
+          const seenPopBrands = new Set();
+          const popCandidates = filtered
+            .filter((o) => brandPriorityScore(o.brand) < 20)
+            .sort((a, b) => brandPriorityScore(a.brand) - brandPriorityScore(b.brand) || bestFromPool(b, state.cartAmount, fullCardPool).total - bestFromPool(a, state.cartAmount, fullCardPool).total);
+          for (const o of popCandidates) {
+            const bKey = String(o.brand || '').toLowerCase().replace(/\(.*?\)/g, '').trim();
+            if (seenPopBrands.has(bKey)) continue;
+            seenPopBrands.add(bKey);
+            spotlight.push(o);
+            spotlightIds.add(o.id);
+          }
+          spotlight.sort((a, b) => bestFromPool(b, state.cartAmount, fullCardPool).total - bestFromPool(a, state.cartAmount, fullCardPool).total || brandPriorityScore(a.brand) - brandPriorityScore(b.brand));
+          const rest = filtered.filter((o) => !spotlightIds.has(o.id));
+          filtered.length = 0;
+          filtered.push(...spotlight, ...rest);
+        }
+
         // Update Best Match Summary Banner right above the deals (always showing best possible card stack)
         const bestBar = document.getElementById('bestMatchSummaryBar');
         if (bestBar && filtered.length > 0) {
@@ -1945,7 +1995,7 @@
             fetchDoc('metadata/sync_status')
           ]);
           if (coupons.length > 0) state.offers = prepareOffersList(coupons);
-          if (banks.length > 0) state.banks = banks;
+          if (banks.length > 0) state.banks = [...banks, ...FALLBACK_BANKS];
           if (cards.length > 0) state.cards = mergeLiveCards(cards);
           state.isLive = true;
           state.lastSyncedAt = meta && meta.lastSyncedAt ? meta.lastSyncedAt : null;
