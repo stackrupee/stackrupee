@@ -120,6 +120,7 @@
     .calc-slider-track { display: flex; width: 300%; transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
     .calc-slide { width: 33.333333%; flex-shrink: 0; }
     .calc-slide:not(.calc-slide-active) { max-height: 0; overflow: hidden; padding-top: 0 !important; padding-bottom: 0 !important; }
+      @keyframes flashCounterPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); background-color: #dc2626; } 50% { box-shadow: 0 0 0 5px rgba(220, 38, 38, 0); background-color: #b91c1c; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -286,17 +287,17 @@
             </span>
           </div>
 
-          <!-- Ultra-Compact Sleek 30-Min Countdown Pill with Integrated Bottom Progress Line -->
-          <div id="flashHourlyTimerBadge" class="relative overflow-hidden shrink-0 inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/90 shadow-2xs self-start sm:self-auto">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-600">
-              <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+          <!-- Ultra-Compact Red Flashing 30-Min Countdown Pill with Integrated Progress Line -->
+          <div id="flashHourlyTimerBadge" class="relative overflow-hidden shrink-0 inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-red-600 text-white border border-red-500 shadow-sm self-start sm:self-auto" style="animation: flashCounterPulse 1.6s ease-in-out infinite;">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-wide text-white">
+              <span class="w-2 h-2 rounded-full bg-white flash-dot"></span>
               <span>Next Fresh Drop</span>
             </span>
-            <div class="inline-flex items-baseline gap-0.5 font-mono text-sm font-black text-slate-900 tabular-nums bg-white border border-slate-200 rounded-lg px-2 py-0.5">
-              <span id="flashTimerMin">29</span><span class="text-indigo-500">:</span><span id="flashTimerSec">59</span>
+            <div class="inline-flex items-baseline gap-0.5 font-mono text-sm font-black text-red-700 tabular-nums bg-white rounded-lg px-2 py-0.5 shadow-2xs">
+              <span id="flashTimerMin">29</span><span class="text-red-500 animate-pulse">:</span><span id="flashTimerSec">59</span>
             </div>
-            <div class="absolute left-0 right-0 bottom-0 h-[2px] bg-slate-200/70">
-              <div id="flashTimerProgress" class="h-full bg-indigo-600 transition-all duration-1000" style="width: 100%"></div>
+            <div class="absolute left-0 right-0 bottom-0 h-[2.5px] bg-red-800/60">
+              <div id="flashTimerProgress" class="h-full bg-amber-300 transition-all duration-1000" style="width: 100%"></div>
             </div>
           </div>
         </div>
@@ -572,7 +573,7 @@
     <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
       <p class="text-center sm:text-left">StackRupee is 100% free and never asks for credit/debit card numbers, CVVs, or bank logins. We may earn affiliate commissions on partner store &amp; card links at no extra cost to you.</p>
       <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1.5 font-semibold">
-        <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">v5.1</span>
+        <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">v5.3</span>
         <a href="https://stackrupee.com/guides.html" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800">Card Guides</a><span>·</span>
         <a href="https://stackrupee.com/about.html" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900">About Us</a><span>·</span>
         <a href="https://stackrupee.com/contact.html" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900">Contact</a><span>·</span>
@@ -2233,7 +2234,7 @@
               </div>
             </div>
             <div class="px-3 pb-3 flex items-center gap-1.5">
-              <a href="${escapeHtml(d.trackingUrl)}" target="_blank" rel="noopener noreferrer" data-loot-code="${escapeHtml(d.code || '')}" data-loot-brand="${escapeHtml(d.brand)}" class="loot-grab-btn flex-1 min-w-0 py-2 px-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-[11px] font-extrabold flex items-center justify-center gap-1 transition shadow-xs no-underline whitespace-nowrap overflow-hidden">
+              <a href="${escapeHtml(d.trackingUrl)}" target="_blank" rel="noopener noreferrer" data-loot-code="${escapeHtml(d.code || '')}" data-loot-brand="${escapeHtml(d.brand)}" class="loot-grab-btn flex-1 min-w-0 py-2 px-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-extrabold flex items-center justify-center gap-1 transition shadow-xs no-underline whitespace-nowrap overflow-hidden">
                 <span class="truncate">${d.code ? `Copy ${escapeHtml(d.code)} & Buy` : `Buy on ${escapeHtml(d.brand)}`}</span>
                 <span class="shrink-0">→</span>
               </a>
@@ -2657,11 +2658,12 @@
         const badgeText = document.getElementById('liveSyncText');
         if (badgeText) badgeText.textContent = 'Syncing live deals...';
 
-        const [coupons, banks, cards, meta, flashDeals] = await Promise.all([
+        const [coupons, banks, cards, meta, flashBundle, flashCol] = await Promise.all([
           fetchCollection('coupons').catch(() => null),
           fetchCollection('bank_instant_offers').catch(() => null),
           fetchCollection('credit_cards').catch(() => null),
           fetchDoc('metadata/sync_status').catch(() => null),
+          fetchDoc('metadata/flash_deals_bundle').catch(() => null),
           fetchCollection('flash_deals').catch(() => null)
         ]);
 
@@ -2670,8 +2672,18 @@
           state.offers = prepareOffersList(coupons);
           anyLive = true;
         }
-        if (Array.isArray(flashDeals) && flashDeals.length > 0) {
-          state.flashDeals = flashDeals;
+        let parsedFlash = [];
+        if (flashBundle && typeof flashBundle.dealsJson === 'string') {
+          try {
+            const arr = JSON.parse(flashBundle.dealsJson);
+            if (Array.isArray(arr)) parsedFlash = arr;
+          } catch (e) {}
+        }
+        if (!parsedFlash.length && Array.isArray(flashCol) && flashCol.length > 0) {
+          parsedFlash = flashCol;
+        }
+        if (parsedFlash.length > 0) {
+          state.flashDeals = parsedFlash;
           anyLive = true;
         }
         if (Array.isArray(banks) && banks.length > 0) {
