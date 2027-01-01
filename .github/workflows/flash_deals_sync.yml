@@ -1,0 +1,27 @@
+name: StackRupee Flash Deals Sync
+
+on:
+  schedule:
+    # Runs every 30 minutes (48 runs/day = only 48 Firestore writes/day total)
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+jobs:
+  sync-flash-deals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: npm install --omit=dev
+
+      - name: Sync live flash deals
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: node sync_flash_deals.mjs
