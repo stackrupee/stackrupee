@@ -1,20 +1,9 @@
 /**
- * StackRupee Hourly Live Flash Deals Sync (v5.0)
+ * StackRupee Hourly Live Flash Deals Sync (v5.3)
  * -------------------------------------------------------------------
  * Fetches 120-180+ REAL, LIVE discounted products across 5 Indian
  * categories (Audio & Tech, Watches & Gadgets, Fashion & Footwear,
  * Beauty & Care, Home & Travel) directly from official brand catalogs.
- *
- * Guarantees:
- *  - 100% real official product images (ZERO AI/fallback images)
- *  - 100% real live Sale Price & MRP (never missing prices)
- *  - Always sorted from Highest % OFF to Lowest % OFF
- *  - Non-destructive: writes only to Firestore `flash_deals` collection
- *
- * GitHub Setup:
- *  1. Save this file in your repo as `backend/sync_flash_deals.mjs`
- *  2. Add `node backend/sync_flash_deals.mjs` right after
- *     `node backend/fetch_daily_deals.mjs` in `.github/workflows/daily_sync.yml`
  */
 
 import admin from 'firebase-admin';
@@ -22,7 +11,6 @@ import admin from 'firebase-admin';
 const FIREBASE_SA_JSON = process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '';
 const isDryRun = process.argv.includes('--dry-run');
 
-// Official Indian Shopify storefronts across 5 diverse categories
 const BRAND_SOURCES = [
   // Luggage & Travel
   { brand: 'Mokobara', domain: 'mokobara.com', group: 'gadgets', category: 'Luggage & Travel', limit: 10 },
@@ -132,7 +120,6 @@ async function fetchBrandFlashDeals(source) {
       });
     }
 
-    // Sort this brand's deals highest % OFF -> lowest % OFF and cap per brand for balanced variety
     deals.sort((a, b) => b.discountPct - a.discountPct || a.dealPrice - b.dealPrice);
     return deals.slice(0, source.limit);
   } catch (err) {
@@ -172,31 +159,13 @@ async function main() {
   }
 
   const db = admin.firestore();
-  const col = db.collection('flash_deals');
-  const activeIds = new Set(allDeals.map((d) => d.id));
-
-  // Upsert all new deals in chunks of 400 (Firestore batch limit is 500)
-  for (let i = 0; i < allDeals.length; i += 400) {
-    const batch = db.batch();
-    for (const deal of allDeals.slice(i, i + 400)) {
-      batch.set(col.doc(deal.id), deal, { merge: true });
-    }
-    await batch.commit();
-  }
-
-  // Purge stale flash deals no longer in the top 180
-  const existing = await col.get();
-  const toDelete = [];
-  existing.forEach((doc) => {
-    if (!activeIds.has(doc.id)) toDelete.push(doc.ref);
-  });
-  for (let i = 0; i < toDelete.length; i += 400) {
-    const batch = db.batch();
-    for (const ref of toDelete.slice(i, i + 400)) batch.delete(ref);
-    await batch.commit();
-  }
-
-  console.log(`[SUCCESS] Synced ${allDeals.length} live Flash Deals to Firestore; purged ${toDelete.length} stale deals.`);
+  const payload = {
+    updatedAt: new Date().toISOString(),
+    count: allDeals.length,
+    dealsJson: JSON.stringify(allDeals)
+  };
+  await db.collection('metadata').doc('flash_deals_bundle').set(payload);
+  console.log(`[SUCCESS] Synced ${allDeals.length} live Flash Deals in 1 single Firestore write (metadata/flash_deals_bundle, ${(payload.dealsJson.length / 1024).toFixed(1)} KB).`);
 }
 
 main().catch((err) => {
