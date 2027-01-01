@@ -1,5 +1,5 @@
 /**
- * StackRupee Hourly Live Flash Deals Sync (v3.9)
+ * StackRupee Hourly Live Flash Deals Sync (v5.0)
  * -------------------------------------------------------------------
  * Fetches 120-180+ REAL, LIVE discounted products across 5 Indian
  * categories (Audio & Tech, Watches & Gadgets, Fashion & Footwear,
@@ -24,35 +24,39 @@ const isDryRun = process.argv.includes('--dry-run');
 
 // Official Indian Shopify storefronts across 5 diverse categories
 const BRAND_SOURCES = [
-  // Audio & Tech
-  { brand: 'boAt', domain: 'www.boat-lifestyle.com', group: 'audio', category: 'Audio & Tech', limit: 15 },
-  { brand: 'Noise', domain: 'www.gonoise.com', group: 'gadgets', category: 'Smartwatches', limit: 12 },
-  { brand: 'Portronics', domain: 'www.portronics.com', group: 'gadgets', category: 'Gadgets', limit: 12 },
-  { brand: 'Hammer', domain: 'hammeronline.in', group: 'audio', category: 'Audio & Tech', limit: 10 },
-  { brand: 'Boult', domain: 'www.boultaudio.com', group: 'audio', category: 'Audio & Tech', limit: 10 },
+  // Luggage & Travel
+  { brand: 'Mokobara', domain: 'mokobara.com', group: 'gadgets', category: 'Luggage & Travel', limit: 10 },
+  { brand: 'Nasher Miles', domain: 'nashermiles.com', group: 'gadgets', category: 'Luggage & Bags', limit: 10 },
 
-  // Clothing, Fashion & Footwear
-  { brand: 'Libas', domain: 'www.libas.in', group: 'fashion', category: 'Women Ethnic', limit: 14 },
-  { brand: 'Vastramay', domain: 'vastramay.com', group: 'fashion', category: 'Men Ethnic', limit: 12 },
-  { brand: '98 Degree North', domain: '98degreenorth.com', group: 'fashion', category: 'Men Clothing', limit: 12 },
-  { brand: 'JadeBlue', domain: 'jadeblue.com', group: 'fashion', category: 'Men Clothing', limit: 12 },
-  { brand: 'Plaeto', domain: 'plaeto.in', group: 'fashion', category: 'Footwear', limit: 10 },
-  { brand: 'Snitch', domain: 'www.snitch.co.in', group: 'fashion', category: 'Fashion', limit: 12 },
-  { brand: 'DaMENSCH', domain: 'www.damensch.com', group: 'fashion', category: 'Fashion', limit: 10 },
-  { brand: "Neeman's", domain: 'neemans.com', group: 'fashion', category: 'Footwear', limit: 10 },
-  { brand: 'Campus', domain: 'www.campusshoes.com', group: 'fashion', category: 'Footwear', limit: 10 },
+  // Footwear & Sneakers
+  { brand: 'Campus', domain: 'www.campusshoes.com', group: 'fashion', category: 'Running Shoes', limit: 10 },
+  { brand: 'Neemans', domain: 'neemans.com', group: 'fashion', category: 'Sneakers', limit: 10 },
+  { brand: 'Plaeto', domain: 'plaeto.in', group: 'fashion', category: 'Footwear', limit: 8 },
 
-  // Beauty & Personal Care
-  { brand: 'Personal Touch Skincare', domain: 'www.skincarepersonaltouch.com', group: 'beauty', category: 'Skincare', limit: 10 },
-  { brand: 'mCaffeine', domain: 'www.mcaffeine.com', group: 'beauty', category: 'Beauty & Care', limit: 10 },
-  { brand: 'Plum', domain: 'plumgoodness.com', group: 'beauty', category: 'Skincare', limit: 10 },
+  // Grooming, Skincare & Fragrances
+  { brand: 'Bombay Shaving Co', domain: 'www.bombayshavingcompany.com', group: 'beauty', category: 'Grooming', limit: 10 },
+  { brand: 'mCaffeine', domain: 'www.mcaffeine.com', group: 'beauty', category: 'Skincare', limit: 10 },
   { brand: 'Bella Vita', domain: 'bellavitaorganic.com', group: 'beauty', category: 'Fragrance', limit: 10 },
-  { brand: 'The Man Company', domain: 'www.themancompany.com', group: 'beauty', category: 'Grooming', limit: 10 },
+  { brand: 'Plum', domain: 'plumgoodness.com', group: 'beauty', category: 'Skincare', limit: 8 },
+  { brand: 'Personal Touch', domain: 'personaltouchskincare.com', group: 'beauty', category: 'Skincare', limit: 8 },
 
-  // Home & Kitchen
-  { brand: 'Home Essentials', domain: 'homeessentials.in', group: 'home', category: 'Home & Kitchen', limit: 14 },
-  { brand: 'Borosil', domain: 'myborosil.com', group: 'home', category: 'Kitchen & Dining', limit: 12 },
-  { brand: 'Nestasia', domain: 'nestasia.in', group: 'home', category: 'Home & Decor', limit: 10 }
+  // Kitchen, Home & Decor
+  { brand: 'Borosil', domain: 'myborosil.com', group: 'home', category: 'Kitchen & Dining', limit: 10 },
+  { brand: 'Home Essentials', domain: 'homeessentials.in', group: 'home', category: 'Home Storage', limit: 10 },
+  { brand: 'Milton', domain: 'www.milton.in', group: 'home', category: 'Thermoware', limit: 10 },
+
+  // Streetwear, Ethnic & Men's Apparel
+  { brand: 'Snitch', domain: 'www.snitch.co.in', group: 'fashion', category: 'Streetwear', limit: 10 },
+  { brand: 'Libas', domain: 'www.libas.in', group: 'fashion', category: 'Women Ethnic', limit: 10 },
+  { brand: 'Vastramay', domain: 'vastramay.com', group: 'fashion', category: 'Men Ethnic', limit: 8 },
+  { brand: 'JadeBlue', domain: 'jadeblue.com', group: 'fashion', category: 'Men Clothing', limit: 8 },
+  { brand: '98 Degree North', domain: '98degreenorth.com', group: 'fashion', category: 'Men Clothing', limit: 8 },
+
+  // Audio, Smartwatches & Tech Accessories
+  { brand: 'boAt', domain: 'www.boat-lifestyle.com', group: 'audio', category: 'Audio & Tech', limit: 10 },
+  { brand: 'Noise', domain: 'www.gonoise.com', group: 'gadgets', category: 'Smartwatches', limit: 10 },
+  { brand: 'Portronics', domain: 'www.portronics.com', group: 'gadgets', category: 'Tech Gadgets', limit: 10 },
+  { brand: 'Hammer', domain: 'hammeronline.in', group: 'audio', category: 'Audio & Tech', limit: 8 }
 ];
 
 function inferCategory(source, product) {
@@ -144,7 +148,7 @@ async function main() {
   const allDeals = results
     .flat()
     .sort((a, b) => b.discountPct - a.discountPct || (b.mrp - b.dealPrice) - (a.mrp - a.dealPrice))
-    .slice(0, 180);
+    .slice(0, 200);
 
   console.log(`[INFO] Collected ${allDeals.length} real-image, real-price Flash Deals (highest: ${allDeals[0]?.discountPct || 0}% OFF).`);
 
