@@ -573,7 +573,7 @@
     <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
       <p class="text-center sm:text-left">StackRupee is 100% free and never asks for credit/debit card numbers, CVVs, or bank logins. We may earn affiliate commissions on partner store &amp; card links at no extra cost to you.</p>
       <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1.5 font-semibold">
-        <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">v5.3</span>
+        <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">v5.4</span>
         <a href="https://stackrupee.com/guides.html" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800">Card Guides</a><span>·</span>
         <a href="https://stackrupee.com/about.html" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900">About Us</a><span>·</span>
         <a href="https://stackrupee.com/contact.html" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900">Contact</a><span>·</span>
@@ -2658,14 +2658,29 @@
         const badgeText = document.getElementById('liveSyncText');
         if (badgeText) badgeText.textContent = 'Syncing live deals...';
 
-        const [coupons, banks, cards, meta, flashBundle, flashCol] = await Promise.all([
-          fetchCollection('coupons').catch(() => null),
-          fetchCollection('bank_instant_offers').catch(() => null),
-          fetchCollection('credit_cards').catch(() => null),
-          fetchDoc('metadata/sync_status').catch(() => null),
-          fetchDoc('metadata/flash_deals_bundle').catch(() => null),
-          fetchCollection('flash_deals').catch(() => null)
+        // Quota-safe v5.4: ONLY 2 Firestore reads per page load (25,000+ daily visits on free Spark plan)
+        const [dailyBundle, flashBundle] = await Promise.all([
+          fetchDoc('metadata/daily_deals_bundle').catch(() => null),
+          fetchDoc('metadata/flash_deals_bundle').catch(() => null)
         ]);
+
+        let coupons = null, banks = null, cards = null, lastSynced = null;
+        if (dailyBundle && typeof dailyBundle.couponsJson === 'string') {
+          try { coupons = JSON.parse(dailyBundle.couponsJson); } catch (e) {}
+          try { if (typeof dailyBundle.banksJson === 'string') banks = JSON.parse(dailyBundle.banksJson); } catch (e) {}
+          try { if (typeof dailyBundle.cardsJson === 'string') cards = JSON.parse(dailyBundle.cardsJson); } catch (e) {}
+          lastSynced = dailyBundle.updatedAt || null;
+        } else {
+          // Automatic fallback to legacy collections ONLY before the first v5.4 sync runs
+          const [cCol, bCol, cardCol, meta] = await Promise.all([
+            fetchCollection('coupons').catch(() => null),
+            fetchCollection('bank_instant_offers').catch(() => null),
+            fetchCollection('credit_cards').catch(() => null),
+            fetchDoc('metadata/sync_status').catch(() => null)
+          ]);
+          coupons = cCol; banks = bCol; cards = cardCol;
+          lastSynced = meta && meta.lastSyncedAt ? meta.lastSyncedAt : null;
+        }
 
         let anyLive = false;
         if (Array.isArray(coupons) && coupons.length > 0) {
@@ -2678,9 +2693,6 @@
             const arr = JSON.parse(flashBundle.dealsJson);
             if (Array.isArray(arr)) parsedFlash = arr;
           } catch (e) {}
-        }
-        if (!parsedFlash.length && Array.isArray(flashCol) && flashCol.length > 0) {
-          parsedFlash = flashCol;
         }
         if (parsedFlash.length > 0) {
           state.flashDeals = parsedFlash;
@@ -2696,7 +2708,7 @@
         }
 
         state.isLive = anyLive;
-        state.lastSyncedAt = meta && meta.lastSyncedAt ? meta.lastSyncedAt : null;
+        state.lastSyncedAt = lastSynced || (flashBundle && flashBundle.updatedAt ? flashBundle.updatedAt : null);
 
         if (badgeText) {
           if (anyLive && state.lastSyncedAt) {
