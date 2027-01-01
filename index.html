@@ -484,14 +484,29 @@
 
     <!-- Live Stacked Deals Grid -->
     <section class="rounded-2xl bg-slate-50/80 border border-slate-200/80 p-4 sm:p-5 space-y-3.5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
         <div class="flex flex-wrap items-center gap-2">
           <h2 id="dealsHeading" class="text-sm sm:text-base font-extrabold text-slate-900">Loading live deals...</h2>
           <button id="verifiedAutoOnlyBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border transition bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100">
             <span>✓ Working Offers Only</span>
           </button>
         </div>
-        <span id="dataSourceTag" class="text-xs font-semibold text-teal-700"></span>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-indigo-200 shadow-2xs">
+            <label for="dealsInlineCartInput" class="text-[11px] font-extrabold text-indigo-900 whitespace-nowrap">Set cart value for best coupon:</label>
+            <div class="inline-flex items-center rounded-lg border border-slate-300 bg-slate-50 focus-within:border-indigo-500 focus-within:bg-white px-2 py-0.5">
+              <span class="text-xs font-black text-slate-600 mr-1">₹</span>
+              <input id="dealsInlineCartInput" type="number" min="100" max="500000" step="100" value="5000" inputmode="numeric" aria-label="Enter your cart value in rupees" class="w-20 bg-transparent text-xs font-black text-slate-900 focus:outline-none" />
+            </div>
+            <div class="hidden sm:inline-flex items-center gap-1">
+              <button type="button" data-inline-cart="1000" class="inline-cart-preset px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 transition">₹1K</button>
+              <button type="button" data-inline-cart="2500" class="inline-cart-preset px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 transition">₹2.5K</button>
+              <button type="button" data-inline-cart="5000" class="inline-cart-preset px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 transition">₹5K</button>
+              <button type="button" data-inline-cart="10000" class="inline-cart-preset px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 transition">₹10K</button>
+            </div>
+          </div>
+          <span id="dataSourceTag" class="text-xs font-semibold text-teal-700"></span>
+        </div>
       </div>
       <div id="dealsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5"></div>
       <div id="loadMoreWrap" class="hidden pt-2 text-center">
@@ -505,10 +520,6 @@
     <section id="applyCardsSection" class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-slate-950 text-[11px] font-black uppercase saving-flash-pill">
-            <span class="w-2 h-2 rounded-full bg-slate-950 flash-dot"></span>
-            <span>⚡ Top Instant-Apply Cards Highlighted First</span>
-          </span>
           <h2 class="text-lg sm:text-xl font-black text-slate-900 mt-1.5">Apply — Top Bank Credit Cards (Including Lifetime Free)</h2>
           <p class="text-xs text-slate-500">Top partner instant-apply cards (HDFC, IDFC FIRST, AU, Axis, SBI, PNB, IndusInd) highlighted first, followed by all other Indian bank cards.</p>
         </div>
@@ -554,7 +565,7 @@
     <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
       <p class="text-center sm:text-left">StackRupee is 100% free and never asks for credit/debit card numbers, CVVs, or bank logins. We may earn affiliate commissions on partner store &amp; card links at no extra cost to you.</p>
       <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1.5 font-semibold">
-        <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">v4.3</span>
+        <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">v4.5</span>
         <a href="https://stackrupee.com/guides.html" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800">Card Guides</a><span>·</span>
         <a href="https://stackrupee.com/about.html" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900">About Us</a><span>·</span>
         <a href="https://stackrupee.com/contact.html" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900">Contact</a><span>·</span>
@@ -1850,6 +1861,89 @@
         return 'gadgets';
       }
 
+      function sanitizeDealUrl(rawUrl) {
+        const u = String(rawUrl || '').trim();
+        if (!u || !/^https?:\/\//i.test(u)) return '';
+        // Reject malformed double-protocol redirect URLs (e.g. igp.com/https://track.vcommission.com/...)
+        const afterProto = u.slice(u.indexOf('://') + 3);
+        if (/https?:\/\//i.test(afterProto) || /https?%3A%2F%2F/i.test(afterProto)) {
+          // If it's a clean redirector like clnk.in/XXXX, keep; otherwise block broken merchant-prefixed URLs
+          if (!/^https?:\/\/(?:www\.)?(?:clnk\.in|ajo\.clnk\.in|linksredirect\.com|track\.vcommission\.com)/i.test(u)) {
+            return '';
+          }
+        }
+        try {
+          const parsed = new URL(u);
+          if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+          if (parsed.pathname.includes('https:/') || parsed.pathname.includes('http:/')) return '';
+          return parsed.href;
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function interleaveByBrand(deals, tieHashFn) {
+        const byBrand = new Map();
+        for (const d of deals) {
+          const bKey = String(d.brand || 'other').toLowerCase().replace(/[^a-z0-9]+/g, '').trim() || 'other';
+          if (!byBrand.has(bKey)) byBrand.set(bKey, []);
+          byBrand.get(bKey).push(d);
+        }
+        // Sort each brand's deals highest % OFF first
+        for (const arr of byBrand.values()) {
+          arr.sort((a, b) => (b.discountPct - a.discountPct) || tieHashFn(a.id) - tieHashFn(b.id));
+        }
+        // Order brands by their top discount % (highest first) with hourly tie-break
+        const brandLists = Array.from(byBrand.values()).sort((a, b) =>
+          ((b[0]?.discountPct || 0) - (a[0]?.discountPct || 0)) || tieHashFn(a[0]?.brand || '') - tieHashFn(b[0]?.brand || '')
+        );
+        const mixed = [];
+        const maxLen = Math.max(0, ...brandLists.map((b) => b.length));
+        for (let i = 0; i < maxLen; i++) {
+          for (const bl of brandLists) {
+            if (bl[i]) mixed.push(bl[i]);
+          }
+        }
+        return mixed;
+      }
+
+      function renderLiveTopDealsSlider(allValidDeals) {
+        const tickerEl = document.getElementById('bestDealsTicker');
+        if (!tickerEl) return;
+        const pool = Array.isArray(allValidDeals) ? allValidDeals.slice() : [];
+        // Highest % OFF first, strictly 1 top deal per brand across up to 14 diverse brands, clean working URLs only
+        pool.sort((a, b) => (b.discountPct - a.discountPct) || (b.mrp - b.dealPrice) - (a.mrp - a.dealPrice));
+        const seenBrands = new Set();
+        const topSliderDeals = [];
+        for (const d of pool) {
+          const href = sanitizeDealUrl(d.trackingUrl);
+          if (!href) continue;
+          const bKey = String(d.brand || '').toLowerCase().replace(/[^a-z0-9]+/g, '').trim();
+          if (!bKey || seenBrands.has(bKey)) continue;
+          seenBrands.add(bKey);
+          topSliderDeals.push({ ...d, cleanUrl: href });
+          if (topSliderDeals.length >= 14) break;
+        }
+        if (!topSliderDeals.length) return;
+        tickerEl.innerHTML = topSliderDeals.map((d) => {
+          const isMega = d.discountPct >= 65;
+          return `
+            <a href="${escapeHtml(d.cleanUrl)}" target="_blank" rel="noopener noreferrer" class="slider-deal-link shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs transition no-underline ${
+              isMega
+                ? 'slider-high-comm text-slate-900'
+                : 'bg-white hover:bg-indigo-50/70 border border-slate-200/90 text-slate-800 shadow-2xs'
+            }">
+              ${renderBrandLogoHtml(d.brand, d.logoUrl, 'w-5 h-5')}
+              <span class="font-extrabold text-slate-900">${escapeHtml(d.brand)}</span>
+              <span class="px-1.5 py-0.5 rounded-md text-[10px] font-black text-white bg-gradient-to-r from-rose-600 to-orange-500 shadow-2xs">${d.discountPct}% OFF</span>
+              <span class="font-bold text-slate-700">${fmtINR(d.dealPrice)}</span>
+              <span class="text-[10px] text-slate-400 line-through">${fmtINR(d.mrp)}</span>
+            </a>
+          `;
+        }).join('');
+        attachLogoFallbacks(tickerEl);
+      }
+
       function renderMegaLoot() {
         const grid = document.getElementById('megaLootGrid');
         const pagWrap = document.getElementById('megaLootPagination');
@@ -1873,13 +1967,14 @@
           const img = String(o.imageUrl || o.productImg || '').trim();
           const dealPrice = Number(o.dealPrice) || 0;
           const mrp = Number(o.mrp) || 0;
-          const url = String(o.trackingUrl || '').trim();
+          const url = sanitizeDealUrl(o.trackingUrl);
           const hasPhoto = img.startsWith('https://');
-          if ((!hasPhoto && !o.verifiedBrandCard) || dealPrice <= 0 || mrp <= dealPrice || !url.startsWith('https://')) return;
+          // STRICT real product image + clean working URL gate (zero placeholder cards, zero broken links)
+          if (!hasPhoto || dealPrice <= 0 || mrp <= dealPrice || !url) return;
           const dedupeKey = `${String(o.brand || '').toLowerCase()}|${String(o.title || '').toLowerCase().slice(0, 48)}`;
           if (seenKeys.has(dedupeKey)) return;
           seenKeys.add(dedupeKey);
-          const pct = Math.min(95, Math.max(1, Math.round(((mrp - dealPrice) / mrp) * 100)));
+          const pct = Math.min(99, Math.max(1, Math.round(((mrp - dealPrice) / mrp) * 100)));
           const grp = classifyFlashGroup(o);
           allValid.push({
             id: String(o.id || dedupeKey),
@@ -1899,8 +1994,54 @@
           });
         };
 
+        const extraBrandDeals = [];
+        const pushExtra = (o, isLive) => {
+          const url = sanitizeDealUrl(o.trackingUrl);
+          if (!url) return;
+          const dedupeKey = `${String(o.brand || '').toLowerCase()}|${String(o.title || '').toLowerCase().slice(0, 48)}`;
+          if (seenKeys.has(dedupeKey)) return;
+          let dealPrice = Number(o.dealPrice) || 0;
+          let mrp = Number(o.mrp) || 0;
+          let pct = 0;
+          if (dealPrice > 0 && mrp > dealPrice) {
+            pct = Math.min(99, Math.max(1, Math.round(((mrp - dealPrice) / mrp) * 100)));
+          } else {
+            const pctMatch = String(o.title || '').match(/(\d{2})\s*%\s*(?:off|discount|cashback)/i);
+            pct = pctMatch ? Math.min(99, Math.max(15, Number(pctMatch[1]))) : (Number(o.discountPercent) || 0);
+            if (pct < 20) return;
+          }
+          seenKeys.add(dedupeKey);
+          extraBrandDeals.push({
+            id: String(o.id || dedupeKey),
+            brand: o.brand || 'Deal',
+            category: o.category || 'Flash Deal',
+            group: classifyFlashGroup(o),
+            discountPct: pct,
+            discountLabel: `${pct}% OFF`,
+            mrp,
+            dealPrice,
+            productImg: '',
+            title: o.title || `${o.brand} Flash Offer`,
+            code: o.code && !/^(NO.?CODE|AUTO-APPLIED)$/i.test(String(o.code).trim()) ? o.code : '',
+            logoUrl: o.logoUrl || '',
+            trackingUrl: url,
+            isLive,
+            isBannerDeal: true
+          });
+        };
+
         for (const o of rawLive) pushDeal(o, true);
         for (const c of CURATED_MEGA_LOOT) pushDeal(c, false);
+
+        // If real-photo deals are under 105 (e.g. before Firestore flash_deals rule is enabled),
+        // top up to 105+ using mixed-brand live % OFF offers & verified brand deals (real-photo deals ALWAYS stay first!)
+        if (allValid.length < 105) {
+          for (const o of state.offers) pushExtra(o, true);
+          for (const c of CURATED_MEGA_LOOT) pushExtra(c, false);
+          const mixedExtras = interleaveByBrand(extraBrandDeals, (s) => s.length);
+          const needed = Math.max(0, 108 - allValid.length);
+          allValid.push(...mixedExtras.slice(0, needed));
+        }
 
         // Compute counts per category pill & hide empty categories so users never click a blank tab
         const groupCounts = { mega: allValid.length, audio: 0, gadgets: 0, fashion: 0, beauty: 0, home: 0 };
@@ -1940,35 +2081,48 @@
           return tieHash(a.id) - tieHash(b.id);
         });
 
-        let filtered = [];
-        if (state.lootMode === 'mega') {
-          // Multi-Category Combo Interleaving: round-robin across Fashion, Home, Beauty, Audio & Gadgets
-          // (each bucket strictly sorted Highest % OFF -> Lowest % OFF) so Page 1 is a balanced combo!
-          const bucketOrder = ['fashion', 'home', 'beauty', 'audio', 'gadgets'];
-          const buckets = bucketOrder.map((g) => sortByPct(allValid.filter((d) => d.group === g)));
-          const maxLen = Math.max(0, ...buckets.map((b) => b.length));
-          for (let i = 0; i < maxLen; i++) {
-            for (const b of buckets) {
-              if (b[i]) filtered.push(b[i]);
-            }
-          }
-        } else {
-          filtered = sortByPct(allValid.filter((d) => d.group === state.lootMode));
-        }
+        // Drive Live Top Deals slider directly from highest % OFF verified mixed-brand flash deals!
+        renderLiveTopDealsSlider(allValid.filter((d) => d.dealPrice > 0 && d.mrp > d.dealPrice));
 
-        // True Disjoint Hourly Waves: partition filtered deals into non-overlapping hourly waves
-        // so every hourly counter reset (or Fresh Batch tap) swaps in a completely fresh Page 1!
-        const waveCount = filtered.length >= 36 ? Math.min(5, Math.floor(filtered.length / 12)) : (filtered.length >= 24 ? 2 : 1);
-        const activeWave = ((hourSlot % waveCount) + waveCount) % waveCount;
-        if (waveCount > 1) {
-          const currentWave = [];
-          const otherWaves = [];
-          for (let i = 0; i < filtered.length; i++) {
-            if (i % waveCount === activeWave) currentWave.push(filtered[i]);
-            else otherWaves.push(filtered[i]);
+        const mixPool = (pool) => {
+          const withImg = pool.filter((d) => Boolean(d.productImg));
+          const noImg = pool.filter((d) => !d.productImg);
+          const mixGroup = (arr) => {
+            if (state.lootMode !== 'mega') return interleaveByBrand(arr, tieHash);
+            const bucketOrder = ['fashion', 'home', 'beauty', 'audio', 'gadgets'];
+            const buckets = bucketOrder.map((g) => interleaveByBrand(arr.filter((d) => d.group === g), tieHash));
+            const maxLen = Math.max(0, ...buckets.map((b) => b.length));
+            const catMixed = [];
+            for (let i = 0; i < maxLen; i++) {
+              for (const b of buckets) {
+                if (b[i]) catMixed.push(b[i]);
+              }
+            }
+            return interleaveByBrand(catMixed, tieHash);
+          };
+          // Real-photo deals ALWAYS lead Page 1+, followed by mixed-brand live banner deals to maintain 100+ pool
+          return [...mixGroup(withImg), ...mixGroup(noImg)];
+        };
+
+        const modePool = state.lootMode === 'mega' ? allValid : allValid.filter((d) => d.group === state.lootMode);
+        let filtered = mixPool(modePool);
+
+        // True Disjoint Hourly Waves: rotate real-photo deals into non-overlapping hourly waves first
+        // so EVERY hourly reset swaps in a 100% fresh real-photo Page 1, followed by remaining mixed-brand deals!
+        const photoOnly = filtered.filter((d) => Boolean(d.productImg));
+        const bannerOnly = filtered.filter((d) => !d.productImg);
+        const rotateWaves = (arr) => {
+          const wc = arr.length >= 36 ? Math.min(4, Math.floor(arr.length / 12)) : (arr.length >= 24 ? 2 : 1);
+          if (wc <= 1) return arr;
+          const aw = ((hourSlot % wc) + wc) % wc;
+          const cur = [], rest = [];
+          for (let i = 0; i < arr.length; i++) {
+            if (i % wc === aw) cur.push(arr[i]);
+            else rest.push(arr[i]);
           }
-          filtered = [...currentWave, ...otherWaves];
-        }
+          return [...cur, ...rest];
+        };
+        filtered = [...rotateWaves(photoOnly), ...rotateWaves(bannerOnly)];
 
         const visibleLimit = Math.max(12, state.flashVisibleCount || 12);
         const visibleDeals = filtered.slice(0, visibleLimit);
@@ -2020,11 +2174,16 @@
                   <span class="text-[10px] text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded shrink-0">${escapeHtml(d.category)}</span>
                 </div>
                 <h3 class="text-xs font-bold text-slate-900 leading-snug line-clamp-2">${escapeHtml(d.title)}</h3>
+                ${d.dealPrice > 0 && d.mrp > d.dealPrice ? `
                 <div class="flex items-baseline gap-1.5 pt-0.5 flex-wrap">
                   <span class="text-base font-black text-slate-900">${fmtINR(d.dealPrice)}</span>
                   <span class="text-xs text-slate-400 line-through">${fmtINR(d.mrp)}</span>
                   <span class="text-[10px] font-extrabold text-teal-700">Save ${fmtINR(d.mrp - d.dealPrice)}</span>
-                </div>
+                </div>` : `
+                <div class="flex items-baseline gap-1.5 pt-0.5 flex-wrap">
+                  <span class="text-sm font-black text-rose-700">Up to ${d.discountPct}% OFF</span>
+                  <span class="text-[10px] font-bold text-teal-700">Live Official Offer</span>
+                </div>`}
                 ${d.code ? `
                   <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-[11px]">
                     <span class="text-slate-600">Coupon:</span>
@@ -2308,46 +2467,6 @@
           return;
         }
 
-        // Update Interactive Looping Live Top Deals Slider — 1 deal per brand across up to 12 diverse brands, high-commission flashing, direct click-through!
-        const tickerEl = document.getElementById('bestDealsTicker');
-        if (tickerEl) {
-          const scored = state.offers
-            .map((o) => ({
-              offer: o,
-              best: bestFromPool(o, state.cartAmount, ownedPool.length ? ownedPool : allCreditPool),
-              comm: getBrandCommissionScore(o.brand)
-            }))
-            .sort((a, b) => b.comm - a.comm || b.best.total - a.best.total || brandPriorityScore(a.offer.brand) - brandPriorityScore(b.offer.brand));
-
-          const seenBrands = new Set();
-          const diverseTopDeals = [];
-          for (const item of scored) {
-            const bKey = String(item.offer.brand || '').toLowerCase().replace(/\(.*?\)/g, '').trim();
-            if (!bKey || seenBrands.has(bKey)) continue;
-            seenBrands.add(bKey);
-            diverseTopDeals.push(item);
-            if (diverseTopDeals.length >= 12) break;
-          }
-
-          tickerEl.innerHTML = diverseTopDeals.map(({ offer, best, comm }) => {
-            const isHighComm = comm >= 75;
-            const href = (offer.trackingUrl && String(offer.trackingUrl).startsWith('https://')) ? offer.trackingUrl : 'https://stackrupee.com';
-            return `
-              <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="slider-deal-link shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs transition no-underline ${
-                isHighComm
-                  ? 'slider-high-comm text-slate-900'
-                  : 'bg-white hover:bg-indigo-50/70 border border-slate-200/90 text-slate-800 shadow-2xs'
-              }">
-                ${renderBrandLogoHtml(offer.brand, offer.logoUrl, 'w-5 h-5')}
-                <span class="font-extrabold text-slate-900">${escapeHtml(offer.brand)}</span>
-                <span class="px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 font-extrabold text-[11px]">Save ${fmtINR(best.total)}</span>
-                ${isHighComm ? `<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-rose-500 text-white font-black uppercase">🔥 Hot</span>` : (best.card ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold">${escapeHtml(best.card.cardName)}</span>` : '')}
-              </a>
-            `;
-          }).join('');
-          attachLogoFallbacks(tickerEl);
-        }
-
         const toRender = filtered.slice(0, state.visibleCount);
         const loadMoreWrap = document.getElementById('loadMoreWrap');
         const loadMoreBtn = document.getElementById('loadMoreDealsBtn');
@@ -2456,6 +2575,8 @@
         const clean = Math.max(0, Math.min(500000, Number(val) || 0));
         state.cartAmount = clean;
         if (syncInput) document.getElementById('cartAmountInput').value = clean || '';
+        const inlineCartEl = document.getElementById('dealsInlineCartInput');
+        if (inlineCartEl && document.activeElement !== inlineCartEl) inlineCartEl.value = clean || '';
         document.getElementById('cartAmountSlider').value = Math.min(100000, Math.max(500, clean));
         const step1Badge = document.getElementById('step1TabBadge');
         if (step1Badge) step1Badge.textContent = fmtINR(state.cartAmount);
@@ -2542,6 +2663,17 @@
       // Listeners
       document.getElementById('cartAmountSlider').addEventListener('input', (e) => setCartAmount(e.target.value, true));
       document.getElementById('cartAmountInput').addEventListener('input', (e) => setCartAmount(e.target.value, false));
+      const inlineCartInput = document.getElementById('dealsInlineCartInput');
+      if (inlineCartInput) {
+        inlineCartInput.addEventListener('input', (e) => setCartAmount(e.target.value, true));
+      }
+      document.querySelectorAll('.inline-cart-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = Number(btn.dataset.inlineCart) || 5000;
+          setCartAmount(v, true);
+          if (inlineCartInput) inlineCartInput.value = v;
+        });
+      });
       const verifiedAutoBtn = document.getElementById('verifiedAutoOnlyBtn');
       if (verifiedAutoBtn) {
         verifiedAutoBtn.addEventListener('click', () => {
