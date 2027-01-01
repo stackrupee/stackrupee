@@ -565,7 +565,7 @@
     <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
       <p class="text-center sm:text-left">StackRupee is 100% free and never asks for credit/debit card numbers, CVVs, or bank logins. We may earn affiliate commissions on partner store &amp; card links at no extra cost to you.</p>
       <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1.5 font-semibold">
-        <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">v4.5</span>
+        <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">v4.6</span>
         <a href="https://stackrupee.com/guides.html" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800">Card Guides</a><span>·</span>
         <a href="https://stackrupee.com/about.html" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900">About Us</a><span>·</span>
         <a href="https://stackrupee.com/contact.html" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900">Contact</a><span>·</span>
@@ -2067,62 +2067,75 @@
           }`;
         });
 
-        // Hourly tie-breaker inside equal % OFF buckets
-        const tieHash = (idStr) => {
-          let h = (hourSlot * 2654435761) >>> 0;
-          for (let i = 0; i < idStr.length; i++) h = Math.imul(h ^ idStr.charCodeAt(i), 16777619) >>> 0;
+        // Deterministic hash (independent of hourSlot!) so base wave assignments NEVER reshuffle across hours
+        const stableHash = (idStr) => {
+          let h = 2166136261 >>> 0;
+          const s = String(idStr || '');
+          for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0;
           return h;
         };
-        const sortByPct = (arr) => arr.sort((a, b) => {
-          const pa = a.productImg ? 0 : 1;
-          const pb = b.productImg ? 0 : 1;
-          if (pa !== pb) return pa - pb;
-          if (b.discountPct !== a.discountPct) return b.discountPct - a.discountPct;
-          return tieHash(a.id) - tieHash(b.id);
-        });
 
         // Drive Live Top Deals slider directly from highest % OFF verified mixed-brand flash deals!
         renderLiveTopDealsSlider(allValid.filter((d) => d.dealPrice > 0 && d.mrp > d.dealPrice));
 
-        const mixPool = (pool) => {
-          const withImg = pool.filter((d) => Boolean(d.productImg));
-          const noImg = pool.filter((d) => !d.productImg);
-          const mixGroup = (arr) => {
-            if (state.lootMode !== 'mega') return interleaveByBrand(arr, tieHash);
-            const bucketOrder = ['fashion', 'home', 'beauty', 'audio', 'gadgets'];
-            const buckets = bucketOrder.map((g) => interleaveByBrand(arr.filter((d) => d.group === g), tieHash));
-            const maxLen = Math.max(0, ...buckets.map((b) => b.length));
-            const catMixed = [];
-            for (let i = 0; i < maxLen; i++) {
-              for (const b of buckets) {
-                if (b[i]) catMixed.push(b[i]);
-              }
+        // Partition any deal pool into strictly DISJOINT, BRAND-BALANCED hourly waves (0% overlap between consecutive waves!)
+        const buildDisjointWaves = (pool) => {
+          if (!pool.length) return { waves: [[]], activeWave: 0, waveCount: 1 };
+          // Number of full 12-card waves (e.g., 39 photo deals -> 3 completely disjoint waves of 13; 150 deals -> 12 waves)
+          const wc = pool.length >= 24 ? Math.min(12, Math.floor(pool.length / 12)) : 1;
+          if (wc <= 1) {
+            return { waves: [interleaveByBrand(pool, stableHash)], activeWave: 0, waveCount: 1 };
+          }
+          // Group by brand, sort each brand highest % OFF first, then deal across wave buckets round-robin
+          // so EVERY wave gets a balanced mix of ALL brands and 100% unique products!
+          const byBrand = new Map();
+          for (const d of pool) {
+            const bKey = String(d.brand || 'other').toLowerCase().replace(/[^a-z0-9]+/g, '').trim() || 'other';
+            if (!byBrand.has(bKey)) byBrand.set(bKey, []);
+            byBrand.get(bKey).push(d);
+          }
+          const brandEntries = Array.from(byBrand.entries()).sort((a, b) =>
+            (b[1].length - a[1].length) || stableHash(a[0]) - stableHash(b[0])
+          );
+          const waves = Array.from({ length: wc }, () => []);
+          let cursor = 0;
+          for (const [, list] of brandEntries) {
+            list.sort((a, b) => (b.discountPct - a.discountPct) || stableHash(a.id) - stableHash(b.id));
+            for (const deal of list) {
+              waves[cursor % wc].push(deal);
+              cursor += 1;
             }
-            return interleaveByBrand(catMixed, tieHash);
-          };
-          // Real-photo deals ALWAYS lead Page 1+, followed by mixed-brand live banner deals to maintain 100+ pool
-          return [...mixGroup(withImg), ...mixGroup(noImg)];
+          }
+          // Inside each wave, interleave brands so adjacent cards are always different brands, highest % OFF first!
+          const mixedWaves = waves.map((w) => interleaveByBrand(w, stableHash));
+          const aw = ((hourSlot % wc) + wc) % wc;
+          return { waves: mixedWaves, activeWave: aw, waveCount: wc };
         };
 
         const modePool = state.lootMode === 'mega' ? allValid : allValid.filter((d) => d.group === state.lootMode);
-        let filtered = mixPool(modePool);
+        const photoPool = modePool.filter((d) => Boolean(d.productImg));
+        const bannerPool = modePool.filter((d) => !d.productImg);
 
-        // True Disjoint Hourly Waves: rotate real-photo deals into non-overlapping hourly waves first
-        // so EVERY hourly reset swaps in a 100% fresh real-photo Page 1, followed by remaining mixed-brand deals!
-        const photoOnly = filtered.filter((d) => Boolean(d.productImg));
-        const bannerOnly = filtered.filter((d) => !d.productImg);
-        const rotateWaves = (arr) => {
-          const wc = arr.length >= 36 ? Math.min(4, Math.floor(arr.length / 12)) : (arr.length >= 24 ? 2 : 1);
-          if (wc <= 1) return arr;
-          const aw = ((hourSlot % wc) + wc) % wc;
-          const cur = [], rest = [];
-          for (let i = 0; i < arr.length; i++) {
-            if (i % wc === aw) cur.push(arr[i]);
-            else rest.push(arr[i]);
+        const photoRes = buildDisjointWaves(photoPool);
+        const bannerRes = buildDisjointWaves(bannerPool);
+
+        // Rotate waves starting at activeWave so Page 1 (first 12 cards) is 100% fresh & non-overlapping on every counter reset!
+        const flattenRotated = (res) => {
+          const out = [];
+          for (let step = 0; step < res.waveCount; step++) {
+            const idx = (res.activeWave + step) % res.waveCount;
+            out.push(...res.waves[idx]);
           }
-          return [...cur, ...rest];
+          return out;
         };
-        filtered = [...rotateWaves(photoOnly), ...rotateWaves(bannerOnly)];
+
+        let filtered = [...flattenRotated(photoRes), ...flattenRotated(bannerRes)];
+
+        // Update Fresh Batch button label with current active wave (e.g. "Fresh Batch (2/3)")
+        const freshBtnEl = document.getElementById('refreshFlashDealsBtn');
+        if (freshBtnEl && photoRes.waveCount > 1) {
+          freshBtnEl.textContent = `↻ Fresh Batch (${photoRes.activeWave + 1}/${photoRes.waveCount})`;
+        }
 
         const visibleLimit = Math.max(12, state.flashVisibleCount || 12);
         const visibleDeals = filtered.slice(0, visibleLimit);
