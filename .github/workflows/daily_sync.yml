@@ -2,7 +2,8 @@ name: StackRupee Daily Sync
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    # Runs every 4 hours (6 runs/day) for coupons, bank offers & credit card promos
+    - cron: '0 */4 * * *'
   workflow_dispatch:
 
 jobs:
@@ -12,10 +13,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20
+      - name: Setup Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Install dependencies
         run: npm install --omit=dev
@@ -24,9 +25,4 @@ jobs:
         env:
           CUELINKS_API_KEY: ${{ secrets.CUELINKS_API_KEY }}
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-        run: npm run sync
-
-      - name: Sync live flash deals
-        env:
-          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-        run: node sync_flash_deals.mjs
+        run: node fetch_daily_deals.mjs
