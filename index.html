@@ -22,21 +22,18 @@
     * { box-sizing: border-box; }
     body {
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: #f8fafc;
+      background-color: #f6f7f9;
       color: #0f172a;
       overflow-x: hidden;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .multi-ribbon {
-      height: 3px;
-      background: linear-gradient(90deg, #2563eb 0%, #e11d48 35%, #f59e0b 70%, #0d9488 100%);
+      height: 2px;
+      background: linear-gradient(90deg, #0f172a 0%, #334155 50%, #4f46e5 100%);
     }
     .headline-multi {
-      background: linear-gradient(90deg, #1d4ed8 0%, #e11d48 55%, #d97706 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: #3730a3;
     }
     .deal-card {
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
@@ -76,8 +73,8 @@
       50% { opacity: 0.84; }
     }
     .loot-flash-badge {
-      background: linear-gradient(90deg, #e11d48 0%, #f97316 100%);
-      animation: dealTagPulse 1.6s ease-in-out infinite;
+      background: #0f172a;
+      color: #ffffff;
     }
     .saving-flash-pill {
       background: linear-gradient(90deg, #fef3c7 0%, #ffe4e6 100%);
@@ -108,9 +105,9 @@
       }
     }
     .slider-high-comm {
-      background: linear-gradient(90deg, #fffbeb 0%, #fff1f2 100%);
-      border: 1.5px solid #fbbf24;
-      animation: highCommFlash 1.8s ease-in-out infinite;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     .real-card-face {
       position: relative;
@@ -253,16 +250,16 @@
                 <span>Apply — Top Bank Credit Cards (incl. Lifetime Free)</span>
               </button>
             </div>
-            <span class="text-[11px] font-semibold text-slate-500 hidden sm:inline">500+ Live Indian Deals · Updated Hourly</span>
+            <span class="text-[11px] font-semibold text-slate-500 hidden sm:inline">500+ Live Indian Deals · New Flash Drop Every 30 Mins</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Interactive Looping Live Top Deals Slider (Elegant Light Theme, Continuous Flash) -->
-    <section class="rounded-2xl bg-gradient-to-r from-indigo-50/90 via-white to-amber-50/80 border border-indigo-200/80 shadow-xs overflow-hidden text-slate-900">
+    <section class="rounded-2xl bg-white border border-slate-200/90 shadow-xs overflow-hidden text-slate-900">
       <div class="flex items-stretch">
-        <div class="shrink-0 px-3 sm:px-4 py-2.5 bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold text-[11px] sm:text-xs uppercase tracking-wider flex items-center gap-1.5 z-10 shadow-xs">
+        <div class="shrink-0 px-3 sm:px-4 py-2.5 bg-slate-900 text-white font-bold text-[11px] sm:text-xs uppercase tracking-wider flex items-center gap-1.5 z-10 shadow-xs">
           <span class="w-2 h-2 rounded-full bg-white flash-dot"></span>
           <span>Live Top Deals</span>
         </div>
@@ -274,24 +271,34 @@
       </div>
     </section>
 
-    <!-- Today's Flash Deals — Hurry Up Before Discount Ends! -->
-    <section id="megaLootSection" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3.5">
-      <div class="flex flex-col gap-3 pb-3 border-b border-slate-100">
-        <div class="space-y-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="flashHourlyTimerBadge" class="inline-flex items-center gap-1.5 text-xs font-black text-slate-950 bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-400 border border-amber-500 px-3.5 py-1 rounded-full shadow-xs whitespace-nowrap">
-              <span class="w-2 h-2 rounded-full bg-rose-600 flash-dot"></span>
-              <span>🔥 Ready for next Loot &amp; Mega Deals in 59:59</span>
+    <!-- Today's Flash Deals — Compact Single-Row Editorial 30-Min Drop Header -->
+    <section id="megaLootSection" class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-xs space-y-3">
+      <div class="flex flex-col gap-2.5 pb-2.5 border-b border-slate-100">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <h2 class="text-base sm:text-lg font-black tracking-tight text-slate-900 leading-none">Today's Flash Deals</h2>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span>Up to 99% OFF</span>
             </span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-extrabold uppercase tracking-wide text-white loot-flash-badge">
-              <span class="w-1.5 h-1.5 rounded-full bg-white flash-dot"></span>
-              <span>🔥 Flash Deals · Up to 99% OFF</span>
+            <span id="flashBatchBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+              Batch 1 of 3 · Fresh Mix
             </span>
           </div>
-          <h2 class="text-lg sm:text-xl font-black tracking-tight text-slate-900">
-            Today's Flash Deals — <span class="text-rose-600">Hurry Up Before Discount Ends!</span>
-          </h2>
-          <p class="text-xs text-slate-500">First-page multi-category combo (Fashion, Home, Beauty, Audio &amp; Gadgets) · Highest % OFF first · Auto-refreshes every hour with real product images &amp; verified prices.</p>
+
+          <!-- Ultra-Compact Sleek 30-Min Countdown Pill with Integrated Bottom Progress Line -->
+          <div id="flashHourlyTimerBadge" class="relative overflow-hidden shrink-0 inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/90 shadow-2xs self-start sm:self-auto">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-600">
+              <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+              <span>Next Fresh Drop</span>
+            </span>
+            <div class="inline-flex items-baseline gap-0.5 font-mono text-sm font-black text-slate-900 tabular-nums bg-white border border-slate-200 rounded-lg px-2 py-0.5">
+              <span id="flashTimerMin">29</span><span class="text-indigo-500">:</span><span id="flashTimerSec">59</span>
+            </div>
+            <div class="absolute left-0 right-0 bottom-0 h-[2px] bg-slate-200/70">
+              <div id="flashTimerProgress" class="h-full bg-indigo-600 transition-all duration-1000" style="width: 100%"></div>
+            </div>
+          </div>
         </div>
         <div id="lootFilterStrip" class="flex flex-wrap items-center gap-1.5 shrink-0">
           <button type="button" data-loot-mode="mega" data-base-label="All Deals" class="loot-mode-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition bg-rose-600 text-white shadow-xs">All Deals</button>
@@ -305,7 +312,7 @@
       </div>
       <div id="megaLootGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3"></div>
       <div id="megaLootPagination" class="flex flex-wrap items-center justify-center gap-2 pt-1 hidden">
-        <button id="megaLootSeeMoreBtn" type="button" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-xs transition inline-flex items-center gap-1.5">
+        <button id="megaLootSeeMoreBtn" type="button" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold shadow-xs transition inline-flex items-center gap-1.5">
           <span>See More Flash Deals</span>
         </button>
         <button id="megaLootShowLessBtn" type="button" class="hidden px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
@@ -565,7 +572,7 @@
     <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
       <p class="text-center sm:text-left">StackRupee is 100% free and never asks for credit/debit card numbers, CVVs, or bank logins. We may earn affiliate commissions on partner store &amp; card links at no extra cost to you.</p>
       <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1.5 font-semibold">
-        <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">v4.6</span>
+        <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">v5.1</span>
         <a href="https://stackrupee.com/guides.html" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800">Card Guides</a><span>·</span>
         <a href="https://stackrupee.com/about.html" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900">About Us</a><span>·</span>
         <a href="https://stackrupee.com/contact.html" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900">Contact</a><span>·</span>
@@ -1952,7 +1959,8 @@
         if (!grid) return;
 
         // 1-hour tie-breaker seed (rotates deals within equal % OFF tiers every hour while ALWAYS keeping Highest -> Lowest % OFF!)
-        const hourSlot = Math.floor(Date.now() / 3600000) + (state.flashRotationOffset || 0);
+        const FLASH_CYCLE_MS = 1800000; // 30-minute completely fresh product drop
+        const hourSlot = Math.floor(Date.now() / FLASH_CYCLE_MS) + (state.flashRotationOffset || 0);
 
         // STRICT REAL-IMAGE + REAL-PRICE GATE:
         // Admit all live Firestore flash_deals + qualifying live offers + verified direct deals that carry BOTH real https:// image AND dealPrice > 0 && mrp > dealPrice
@@ -2063,7 +2071,7 @@
           btn.textContent = `${base} (${cnt})`;
           const active = mode === state.lootMode;
           btn.className = `loot-mode-btn px-3 py-1.5 rounded-xl text-xs transition ${
-            active ? 'font-extrabold bg-rose-600 text-white shadow-xs' : 'font-bold bg-slate-100 text-slate-700 hover:bg-slate-200'
+            active ? 'font-bold bg-slate-900 text-white shadow-xs' : 'font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200'
           }`;
         });
 
@@ -2078,36 +2086,49 @@
         // Drive Live Top Deals slider directly from highest % OFF verified mixed-brand flash deals!
         renderLiveTopDealsSlider(allValid.filter((d) => d.dealPrice > 0 && d.mrp > d.dealPrice));
 
-        // Partition any deal pool into strictly DISJOINT, BRAND-BALANCED hourly waves (0% overlap between consecutive waves!)
+        // Partition deals into strictly DISJOINT waves diversified by BOTH PRODUCT CATEGORY and BRAND
+        // (max 2 items from any single brand per 12-card wave so boAt/Libas never dominate a drop!)
         const buildDisjointWaves = (pool) => {
           if (!pool.length) return { waves: [[]], activeWave: 0, waveCount: 1 };
-          // Number of full 12-card waves (e.g., 39 photo deals -> 3 completely disjoint waves of 13; 150 deals -> 12 waves)
           const wc = pool.length >= 24 ? Math.min(12, Math.floor(pool.length / 12)) : 1;
           if (wc <= 1) {
             return { waves: [interleaveByBrand(pool, stableHash)], activeWave: 0, waveCount: 1 };
           }
-          // Group by brand, sort each brand highest % OFF first, then deal across wave buckets round-robin
-          // so EVERY wave gets a balanced mix of ALL brands and 100% unique products!
-          const byBrand = new Map();
+          const byType = new Map();
           for (const d of pool) {
-            const bKey = String(d.brand || 'other').toLowerCase().replace(/[^a-z0-9]+/g, '').trim() || 'other';
-            if (!byBrand.has(bKey)) byBrand.set(bKey, []);
-            byBrand.get(bKey).push(d);
+            const cKey = String(d.category || d.group || 'general').toLowerCase().trim();
+            const bKey = String(d.brand || 'other').toLowerCase().replace(/[^a-z0-9]+/g, '').trim();
+            const key = `${cKey}::${bKey}`;
+            if (!byType.has(key)) byType.set(key, []);
+            byType.get(key).push(d);
           }
-          const brandEntries = Array.from(byBrand.entries()).sort((a, b) =>
-            (b[1].length - a[1].length) || stableHash(a[0]) - stableHash(b[0])
+          const typeEntries = Array.from(byType.entries()).sort((a, b) =>
+            stableHash(a[0]) - stableHash(b[0])
           );
           const waves = Array.from({ length: wc }, () => []);
           let cursor = 0;
-          for (const [, list] of brandEntries) {
+          for (const [, list] of typeEntries) {
             list.sort((a, b) => (b.discountPct - a.discountPct) || stableHash(a.id) - stableHash(b.id));
             for (const deal of list) {
               waves[cursor % wc].push(deal);
               cursor += 1;
             }
           }
-          // Inside each wave, interleave brands so adjacent cards are always different brands, highest % OFF first!
-          const mixedWaves = waves.map((w) => interleaveByBrand(w, stableHash));
+          const mixedWaves = waves.map((w) => {
+            const interleaved = interleaveByBrand(w, stableHash);
+            const front = [], overflow = [], brandSeen = new Map();
+            for (const item of interleaved) {
+              const bk = String(item.brand || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+              const cnt = brandSeen.get(bk) || 0;
+              if (cnt < 2) {
+                brandSeen.set(bk, cnt + 1);
+                front.push(item);
+              } else {
+                overflow.push(item);
+              }
+            }
+            return [...front, ...overflow];
+          });
           const aw = ((hourSlot % wc) + wc) % wc;
           return { waves: mixedWaves, activeWave: aw, waveCount: wc };
         };
@@ -2131,10 +2152,16 @@
 
         let filtered = [...flattenRotated(photoRes), ...flattenRotated(bannerRes)];
 
-        // Update Fresh Batch button label with current active wave (e.g. "Fresh Batch (2/3)")
+        // Update Fresh Batch button & prominent header batch badge
         const freshBtnEl = document.getElementById('refreshFlashDealsBtn');
         if (freshBtnEl && photoRes.waveCount > 1) {
           freshBtnEl.textContent = `↻ Fresh Batch (${photoRes.activeWave + 1}/${photoRes.waveCount})`;
+        }
+        const batchBadgeEl = document.getElementById('flashBatchBadge');
+        if (batchBadgeEl) {
+          batchBadgeEl.textContent = photoRes.waveCount > 1
+            ? `Batch ${photoRes.activeWave + 1} of ${photoRes.waveCount} · 100% Fresh Products`
+            : `Live Flash Batch · Highest % OFF First`;
         }
 
         const visibleLimit = Math.max(12, state.flashVisibleCount || 12);
@@ -2206,7 +2233,7 @@
               </div>
             </div>
             <div class="px-3 pb-3 flex items-center gap-1.5">
-              <a href="${escapeHtml(d.trackingUrl)}" target="_blank" rel="noopener noreferrer" data-loot-code="${escapeHtml(d.code || '')}" data-loot-brand="${escapeHtml(d.brand)}" class="loot-grab-btn flex-1 min-w-0 py-2 px-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-extrabold flex items-center justify-center gap-1 transition shadow-xs no-underline whitespace-nowrap overflow-hidden">
+              <a href="${escapeHtml(d.trackingUrl)}" target="_blank" rel="noopener noreferrer" data-loot-code="${escapeHtml(d.code || '')}" data-loot-brand="${escapeHtml(d.brand)}" class="loot-grab-btn flex-1 min-w-0 py-2 px-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-[11px] font-extrabold flex items-center justify-center gap-1 transition shadow-xs no-underline whitespace-nowrap overflow-hidden">
                 <span class="truncate">${d.code ? `Copy ${escapeHtml(d.code)} & Buy` : `Buy on ${escapeHtml(d.brand)}`}</span>
                 <span class="shrink-0">→</span>
               </a>
@@ -2747,21 +2774,29 @@
       });
 
       // Live 1-hour countdown timer + automatic hourly refresh if tab stays open
-      let lastFlashHourSlot = Math.floor(Date.now() / 3600000);
+      const FLASH_RESET_MS = 1800000; // 30 minutes
+      let lastFlashHourSlot = Math.floor(Date.now() / FLASH_RESET_MS);
       function updateFlashHourlyTimer() {
         const now = Date.now();
-        const currentHourSlot = Math.floor(now / 3600000);
-        const msIntoHour = now % 3600000;
-        const secsLeft = Math.max(0, Math.floor((3600000 - msIntoHour) / 1000));
+        const currentHourSlot = Math.floor(now / FLASH_RESET_MS);
+        const msIntoSlot = now % FLASH_RESET_MS;
+        const secsLeft = Math.max(0, Math.floor((FLASH_RESET_MS - msIntoSlot) / 1000));
         const mm = String(Math.floor(secsLeft / 60)).padStart(2, '0');
         const ss = String(secsLeft % 60).padStart(2, '0');
-        const timerEl = document.getElementById('flashHourlyTimerBadge');
-        if (timerEl) timerEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-600 flash-dot"></span><span>🔥 Ready for next Loot &amp; Mega Deals in ${mm}:${ss}</span>`;
+        const minEl = document.getElementById('flashTimerMin');
+        const secEl = document.getElementById('flashTimerSec');
+        const progEl = document.getElementById('flashTimerProgress');
+        if (minEl) minEl.textContent = mm;
+        if (secEl) secEl.textContent = ss;
+        if (progEl) {
+          const pctLeft = Math.max(2, Math.min(100, (secsLeft / 1800) * 100));
+          progEl.style.width = `${pctLeft.toFixed(1)}%`;
+        }
         if (currentHourSlot !== lastFlashHourSlot) {
           lastFlashHourSlot = currentHourSlot;
           state.flashVisibleCount = 12;
           renderMegaLoot();
-          showToast('🔥 New Hourly Flash Deal Batch Just Dropped!');
+          showToast('🔥 NEW 30-Min Flash Deal Batch Just Dropped — Previous Batch Expired!');
           loadLiveFirestoreData();
         }
       }
