@@ -29,4 +29,4 @@ jobs:
       - name: Sync live flash deals
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-        run: node backend/sync_flash_deals.mjs
+        run: node sync_flash_deals.mjs
