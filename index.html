@@ -257,18 +257,33 @@
       </div>
     </section>
 
-    <!-- Interactive Looping Live Top Deals Slider (Elegant Light Theme, Continuous Flash) -->
+    <!-- Interactive Looping Live Top Brand Deals Slider (Elegant Light Theme, Continuous Flash) -->
     <section class="rounded-2xl bg-white border border-slate-200/90 shadow-xs overflow-hidden text-slate-900">
       <div class="flex items-stretch">
         <div class="shrink-0 px-3 sm:px-4 py-2.5 bg-slate-900 text-white font-bold text-[11px] sm:text-xs uppercase tracking-wider flex items-center gap-1.5 z-10 shadow-xs">
           <span class="w-2 h-2 rounded-full bg-white flash-dot"></span>
-          <span>Live Top Deals</span>
+          <span>Live Top Brand Deals</span>
         </div>
-        <button id="sliderPrevBtn" type="button" aria-label="Previous live deals" class="shrink-0 px-2.5 bg-white/90 hover:bg-indigo-50 text-indigo-700 font-black text-base transition border-r border-indigo-100">‹</button>
+        <button id="sliderPrevBtn" type="button" aria-label="Previous live brand deals" class="shrink-0 px-2.5 bg-white/90 hover:bg-indigo-50 text-indigo-700 font-black text-base transition border-r border-indigo-100">‹</button>
         <div id="liveSliderViewport" class="flex-1 overflow-x-auto no-scrollbar scroll-smooth py-2 px-2.5">
           <div id="bestDealsTicker" class="flex items-center gap-2.5 w-max"></div>
         </div>
-        <button id="sliderNextBtn" type="button" aria-label="Next live deals" class="shrink-0 px-2.5 bg-white/90 hover:bg-indigo-50 text-indigo-700 font-black text-base transition border-l border-indigo-100">›</button>
+        <button id="sliderNextBtn" type="button" aria-label="Next live brand deals" class="shrink-0 px-2.5 bg-white/90 hover:bg-indigo-50 text-indigo-700 font-black text-base transition border-l border-indigo-100">›</button>
+      </div>
+    </section>
+
+    <!-- Flashing & Sliding Under ₹99 + Mega 50-90% OFF Banner Strip (High-Commission Stores First) -->
+    <section class="rounded-2xl bg-gradient-to-r from-rose-50/80 via-white to-amber-50/70 border border-rose-200/80 shadow-xs overflow-hidden text-slate-900">
+      <div class="flex items-stretch">
+        <div class="shrink-0 px-3 sm:px-4 py-2.5 bg-gradient-to-r from-rose-600 to-orange-500 text-white font-extrabold text-[11px] sm:text-xs uppercase tracking-wider flex items-center gap-1.5 z-10 shadow-xs">
+          <span class="w-2 h-2 rounded-full bg-white flash-dot"></span>
+          <span>Under ₹99 &amp; 90% Off</span>
+        </div>
+        <button id="under99PrevBtn" type="button" aria-label="Previous under 99 deals" class="shrink-0 px-2.5 bg-white/90 hover:bg-rose-50 text-rose-700 font-black text-base transition border-r border-rose-100">‹</button>
+        <div id="under99SliderViewport" class="flex-1 overflow-x-auto no-scrollbar scroll-smooth py-2 px-2.5">
+          <div id="under99DealsTicker" class="flex items-center gap-2.5 w-max"></div>
+        </div>
+        <button id="under99NextBtn" type="button" aria-label="Next under 99 deals" class="shrink-0 px-2.5 bg-white/90 hover:bg-rose-50 text-rose-700 font-black text-base transition border-l border-rose-100">›</button>
       </div>
     </section>
 
@@ -573,7 +588,7 @@
     <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
       <p class="text-center sm:text-left">StackRupee is 100% free and never asks for credit/debit card numbers, CVVs, or bank logins. We may earn affiliate commissions on partner store &amp; card links at no extra cost to you.</p>
       <div class="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1.5 font-semibold">
-        <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">v5.4</span>
+        <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold">v5.5</span>
         <a href="https://stackrupee.com/guides.html" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800">Card Guides</a><span>·</span>
         <a href="https://stackrupee.com/about.html" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900">About Us</a><span>·</span>
         <a href="https://stackrupee.com/contact.html" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-slate-900">Contact</a><span>·</span>
@@ -1272,6 +1287,7 @@
         applyCat: 'all',
         lootMode: 'mega',
         flashDeals: [],
+        under99Deals: [],
         flashVisibleCount: 12,
         verifiedAutoOnly: false,
         flashRotationOffset: 0,
@@ -1952,6 +1968,57 @@
         attachLogoFallbacks(tickerEl);
       }
 
+      // High-commission campaign links FIRST (Ajio verified Cuelinks -> Myntra -> Flipkart -> Amazon -> DeoDap -> Meesho -> IGP)
+      const UNDER99_MEGA_STORES = [
+        { brand: 'Ajio', badge: 'UNDER ₹99', title: 'Fashion & Footwear Steals', url: 'https://ajo.clnk.in/FAtE', hot: true },
+        { brand: 'Ajio', badge: '80-90% OFF', title: 'Flat 80-90% Off Clearance', url: 'https://ajo.clnk.in/FAtE', hot: true },
+        { brand: 'DeoDap', badge: '₹29 – ₹99', title: 'Everyday Loot & Kitchen Finds', url: 'https://deodap.in/collections/under-99', hot: true },
+        { brand: 'Myntra', badge: 'UNDER ₹99', title: 'Beauty, Skincare & Basics', url: 'https://www.myntra.com/under-99', hot: true },
+        { brand: 'Flipkart', badge: 'UP TO 90% OFF', title: 'Flipkart Offer Zone Live', url: 'https://www.flipkart.com/offers-store', hot: true },
+        { brand: 'Amazon', badge: 'UNDER ₹99', title: 'Most Purchased Value Picks', url: 'https://www.amazon.in/under-99-rupees-products-all/s?k=under+99+rupees+products+all', hot: true },
+        { brand: 'Myntra', badge: '50-90% OFF', title: 'EORS Brand Fashion Deals', url: 'https://www.myntra.com/shop/prebuzz', hot: false },
+        { brand: 'Amazon', badge: 'FLAT 90% OFF', title: 'Fashion & Accessories Loot', url: 'https://www.amazon.in/s?rh=n%3A6648217031%2Cp_n_pct-off-with-tax%3A2665401031', hot: false },
+        { brand: 'IGP', badge: 'BEST DEALS', title: 'Gifts, Hampers & Combos', url: 'https://clnk.in/FADx', hot: false },
+        { brand: 'Meesho', badge: 'UNDER ₹99', title: '10,000+ Budget Finds', url: 'https://www.meesho.com/under-rs-99/pl/3tl', hot: false }
+      ];
+
+      function renderUnder99Slider() {
+        const tickerEl = document.getElementById('under99DealsTicker');
+        if (!tickerEl) return;
+
+        const storePills = UNDER99_MEGA_STORES.map((s) => `
+          <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="slider-deal-link shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs transition no-underline ${
+            s.hot
+              ? 'slider-high-comm text-slate-900'
+              : 'bg-white hover:bg-rose-50/70 border border-rose-200/80 text-slate-800 shadow-2xs'
+          }">
+            ${renderBrandLogoHtml(s.brand, '', 'w-5 h-5')}
+            <span class="font-extrabold text-slate-900">${escapeHtml(s.brand)}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-black text-white bg-gradient-to-r from-rose-600 to-orange-500 shadow-2xs">${escapeHtml(s.badge)}</span>
+            <span class="font-semibold text-slate-600">${escapeHtml(s.title)}</span>
+          </a>
+        `);
+
+        // Append live ₹19–₹99 products fetched every 30 mins from Firestore (e.g., DeoDap Under ₹99)
+        const liveU99 = Array.isArray(state.under99Deals) ? state.under99Deals.slice(0, 14) : [];
+        const livePills = liveU99.map((d) => {
+          const href = sanitizeDealUrl(d.trackingUrl);
+          if (!href) return '';
+          const shortTitle = String(d.title || 'Under ₹99 Deal').slice(0, 28);
+          return `
+            <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="slider-deal-link shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs transition no-underline bg-white hover:bg-amber-50/70 border border-amber-200/90 text-slate-800 shadow-2xs">
+              ${d.imageUrl ? `<img src="${escapeHtml(d.imageUrl)}" alt="" loading="lazy" class="w-5 h-5 rounded-full object-cover border border-slate-200 shrink-0">` : renderBrandLogoHtml(d.brand || 'Deal', '', 'w-5 h-5')}
+              <span class="font-bold text-slate-900">${escapeHtml(shortTitle)}</span>
+              <span class="px-1.5 py-0.5 rounded-md text-[10px] font-black text-white bg-emerald-600 shadow-2xs">${fmtINR(d.dealPrice)}</span>
+              ${d.mrp > d.dealPrice ? `<span class="text-[10px] text-slate-400 line-through">${fmtINR(d.mrp)}</span>` : ''}
+            </a>
+          `;
+        }).filter(Boolean);
+
+        tickerEl.innerHTML = [...storePills, ...livePills].join('');
+        attachLogoFallbacks(tickerEl);
+      }
+
       function renderMegaLoot() {
         const grid = document.getElementById('megaLootGrid');
         const pagWrap = document.getElementById('megaLootPagination');
@@ -2606,6 +2673,7 @@
       function renderAll() {
         populateBankFilterOptions();
         renderControls();
+        renderUnder99Slider();
         renderMegaLoot();
         renderDeals();
         renderApplySections();
@@ -2697,6 +2765,15 @@
         if (parsedFlash.length > 0) {
           state.flashDeals = parsedFlash;
           anyLive = true;
+        }
+        if (flashBundle && typeof flashBundle.under99Json === 'string') {
+          try {
+            const u99 = JSON.parse(flashBundle.under99Json);
+            if (Array.isArray(u99) && u99.length > 0) {
+              state.under99Deals = u99;
+              anyLive = true;
+            }
+          } catch (e) {}
         }
         if (Array.isArray(banks) && banks.length > 0) {
           state.banks = [...banks, ...FALLBACK_BANKS];
@@ -3014,6 +3091,33 @@
       }
       if (liveSliderTimer) clearInterval(liveSliderTimer);
       liveSliderTimer = setInterval(() => { if (!sliderPaused) stepLiveSlider(1); }, 3200);
+
+      // Interactive Looping Auto-Slider for Under ₹99 & 90% Off Strip
+      let under99SliderTimer = null;
+      let under99Paused = false;
+      const under99Viewport = document.getElementById('under99SliderViewport');
+      function stepUnder99Slider(dir) {
+        if (!under99Viewport) return;
+        const maxScroll = under99Viewport.scrollWidth - under99Viewport.clientWidth;
+        if (maxScroll <= 0) return;
+        if (dir > 0) {
+          if (under99Viewport.scrollLeft >= maxScroll - 12) under99Viewport.scrollTo({ left: 0, behavior: 'smooth' });
+          else under99Viewport.scrollBy({ left: 260, behavior: 'smooth' });
+        } else {
+          if (under99Viewport.scrollLeft <= 12) under99Viewport.scrollTo({ left: maxScroll, behavior: 'smooth' });
+          else under99Viewport.scrollBy({ left: -260, behavior: 'smooth' });
+        }
+      }
+      document.getElementById('under99PrevBtn').addEventListener('click', () => stepUnder99Slider(-1));
+      document.getElementById('under99NextBtn').addEventListener('click', () => stepUnder99Slider(1));
+      if (under99Viewport) {
+        under99Viewport.addEventListener('mouseenter', () => { under99Paused = true; });
+        under99Viewport.addEventListener('mouseleave', () => { under99Paused = false; });
+        under99Viewport.addEventListener('touchstart', () => { under99Paused = true; }, { passive: true });
+        under99Viewport.addEventListener('touchend', () => { setTimeout(() => { under99Paused = false; }, 2500); }, { passive: true });
+      }
+      if (under99SliderTimer) clearInterval(under99SliderTimer);
+      under99SliderTimer = setInterval(() => { if (!under99Paused) stepUnder99Slider(1); }, 2900);
 
       renderAll();
       loadLiveFirestoreData();
